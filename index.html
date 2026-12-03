@@ -1,593 +1,268 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=548a2707-ab87-4023-acc2-fd147bf9d583
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SURETRADE S.A.C. – Comercio Exterior</title>
-<meta name="description" content="SURETRADE S.A.C. – Gestión empresarial y comercio exterior. Importaciones, exportaciones, aduanas, registro de marca y capacitaciones. Del Perú para el mundo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: confiado, cercano, profesional — un consultor peruano de comercio exterior
-   IDEA: un manifiesto de carga / ruta comercial: Perú conectado con China, EE.UU. y Chile
-   PICTURE: retrato de Pedro sobre un mapa de rutas en arco con contenedores de colores de marca
-   COLOUR and TYPE: azul SURETRADE dominante, amarillo de apoyo, verde acento; Anton (como el logo) + Archivo
-   LAYOUT: cabecera blanca con logo, héroe en azul a todo el ancho, servicios en grilla, bandas por servicio, galería, contacto */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1326);--soft:light-dark(#f2f5fb,#121b33);--card:light-dark(#ffffff,#16203d);
---ink:light-dark(#0f1730,#eef2fb);--mute:light-dark(#4a5572,#a9b4cf);--line:light-dark(#dfe5f1,#26325a);
---blue:#0b3a9c;--blue2:#0a2c78;--yel:#f7b500;--grn:#17a058;--red:#d91e2b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.3px}
-h2{font-size:clamp(32px,4.4vw,48px);color:var(--ink)}
-h3{font-size:22px}
-p{margin:0}
-.lead{font-size:17px;color:var(--mute);max-width:66ch;margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.b-yel{background:var(--yel);color:#1a1300}
-.b-grn{background:var(--grn);color:#fff}
-.b-out{border-color:currentColor}
-.b-blue{background:var(--blue);color:#fff}
-/* header */
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e5e9f2}
-.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0f1730}
-.brand img{height:50px;width:auto}
-.brand span{font:600 13px/1.25 Archivo,system-ui,sans-serif;color:#4a5572}
-.links{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap;align-items:center}
-.links a{text-decoration:none;font-weight:600;font-size:15px;color:#0f1730;padding:8px 0}
-.links a:hover{color:var(--blue)}
-.links .btn{color:#1a1300;padding:0 18px;min-height:42px}
-@media(max-width:860px){.links a:not(.btn){display:none}}
-/* hero */
-.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,82px);color:#fff}
-.hero h1 b{font-weight:400;color:var(--yel)}
-.hero .lead{color:#d6e0f7;font-size:18px}
-.flag{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#fff;margin-bottom:18px}
-.flag i{width:28px;height:18px;background:linear-gradient(90deg,var(--red) 33%,#fff 33% 66%,var(--red) 66%);border-radius:2px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .b-out{color:#fff}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;border-top:1px solid #ffffff33;padding-top:22px}
-.stats strong{display:block;font:400 clamp(28px,3.4vw,40px)/1 Anton;color:var(--yel)}
-.stats span{font-size:14px;color:#d6e0f7}
-.art{position:relative;aspect-ratio:4/4.6;max-height:640px;justify-self:center;width:100%}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.art .photo{position:absolute;left:16%;right:10%;bottom:0;top:8%;border-radius:220px 220px 18px 18px;overflow:hidden;background:#e9ecf3;box-shadow:0 30px 60px #0007;border:6px solid #fff}
-.art .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.tag{position:absolute;background:#fff;color:#0f1730;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 10px 24px #0005;display:flex;gap:8px;align-items:center;white-space:nowrap}
-.tag i{width:12px;height:12px;border-radius:3px}
-.t1{left:0;top:22%}.t2{right:0;top:44%}.t3{left:4%;bottom:12%}
-/* servicios */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff}
-.svc .ic svg{width:28px;height:28px}
-.svc p{color:var(--mute);font-size:15.5px}
-.svc a{margin-top:auto;font-weight:700;color:var(--blue);text-decoration:none;padding-top:6px}
-:root[data-theme=dark] .svc a{color:#8fb0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc a{color:#8fb0ff}}
-.soft{background:var(--soft)}
-/* bloques de servicio */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.split.rev>:first-child{order:2}
-.pic{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px #0b1a4a2a;background:#fff}
-.pic img{width:100%;height:auto}
-.kicker{display:inline-block;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
-.k-blue{background:#e3ebfb;color:var(--blue)}.k-yel{background:#fff1c7;color:#7a5600}.k-grn{background:#dcf4e6;color:#0c6b39}.k-red{background:#fde2e4;color:#a3131d}
-ul.check{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
-ul.check li{position:relative;padding-left:28px;font-size:15.5px}
-ul.check li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--grn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
-.quote{margin-top:22px;padding:16px 20px;border-left:4px solid var(--yel);background:var(--soft);border-radius:0 12px 12px 0;font-weight:600}
-.note{font-size:14px;color:var(--mute);margin-top:14px}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-
-
-/* galería 
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:30px;scrollbar-width:thin}
-.gal figure{flex:0 0 min(78vw,440px);scroll-snap-align:start;margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.gal figcaption{padding:12px 16px;font-size:14px;font-weight:600;color:var(--mute)}
-.gnav{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
-.gnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}*/
-
-/* GALERÍA INFINITA HORIZONTAL */
-
-.gal {
-  width: 100%;
-  overflow: hidden;
-  margin-top: 30px;
-  padding: 6px 0 14px;
-}
-
-.gal-track {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  width: max-content;
-  animation: galeria-infinita 35s linear infinite;
-}
-
-.gal-group {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  flex-shrink: 0;
-  gap: 16px;
-  padding-right: 16px;
-}
-
-.gal figure {
-  flex: 0 0 min(78vw, 440px);
-  margin: 0;
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--line);
-}
-
-.gal img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.gal figcaption {
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--mute);
-}
-
-/* Movimiento horizontal */
-@keyframes galeria-infinita {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Pausar al pasar el mouse */
-.gal:hover .gal-track {
-  animation-play-state: paused;
-}
-
-/* Adaptación para celulares */
-@media (max-width: 600px) {
-  .gal figure {
-    flex-basis: 82vw;
-  }
-
-  .gal-track {
-    animation-duration: 28s;
-  }
-}
-
-/* Respetar la preferencia de movimiento reducido */
-@media (prefers-reduced-motion: reduce) {
-  .gal-track {
-    animation: none;
-  }
-}
-
-.topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.topics span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
-/* sobre */
-.about{background:var(--blue2);color:#fff}
-.about .lead{color:#d6e0f7}
-.about h2{color:#fff}
-.about .pic{max-width:420px;border:6px solid #fff}
-.cred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
-.cred div{background:#ffffff14;border:1px solid #ffffff26;border-radius:14px;padding:14px 16px;font-weight:600}
-.cred small{display:block;font-weight:400;color:#c3cff0;font-size:14px}
-/* contacto */
-.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;margin-top:30px}
-.cbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:18px}
-.line{display:flex;gap:14px;align-items:center}
-.line .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff}
-.line .ic svg{width:22px;height:22px}
-.line small{display:block;color:var(--mute);font-size:14px}
-.line a,.line b{font-weight:700;font-size:17px;text-decoration:none;overflow-wrap:anywhere}
-.qr{background:#fff;border-radius:20px;padding:22px;text-align:center;border:1px solid var(--line);color:#0f1730}
-.qr img{width:200px;max-width:100%;margin:0 auto 10px}
-footer{background:#081f57;color:#c3cff0;text-align:center;padding:34px 16px;font-size:14px}
-footer strong{color:#fff;font:400 22px/1.2 Anton;display:block;margin-bottom:6px;letter-spacing:.5px}
-.wa{position:fixed;right:18px;bottom:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px #0005}
-.wa svg{width:32px;height:32px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
- .hero .wrap,.split,.contact{grid-template-columns:minmax(0,1fr)}
- .split.rev>:first-child{order:0}
- .art{max-width:440px}
- ul.check,.cred{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.stats{gap:10px}.stats strong{font-size:24px}.stats span{font-size:13px}.brand span{display:none}.brand img{height:46px}.tag{font-size:13px;padding:8px 10px}}
-@media(prefers-reduced-motion:no-preference){.route{stroke-dasharray:6 8;animation:flow 2.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b2a" />
+  <meta name="description" content="Asesoría especializada en comercio exterior, importaciones, exportaciones y gestión aduanera." />
+  <title>Comercio exterior | Tu aliado para hacer negocios con el mundo</title>
+  <style>
+    :root {
+      --ink: #102033;
+      --muted: #cbd4df;
+      --accent: #f34f50;
+      --accent-hover: #df4144;
+      --white: #fff;
+      --content: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: #f7f9fc;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hero {
+      min-height: 760px;
+      min-height: min(900px, 100svh);
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #142438 url("assets/puerto-contenedores.webp") center 48% / cover no-repeat;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(7, 16, 29, .91) 0%, rgba(8, 20, 34, .78) 42%, rgba(8, 20, 34, .42) 100%),
+        linear-gradient(0deg, rgba(5, 16, 29, .84) 0%, transparent 43%, rgba(5, 13, 24, .24) 100%);
+    }
+    .nav-wrap { width: min(var(--content), calc(100% - 64px)); margin: 0 auto; }
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      z-index: 5;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border: 1.5px solid rgba(255,255,255,.8);
+      display: grid; place-items: center; border-radius: 10px;
+      font-size: 17px; letter-spacing: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 34px); }
+    .nav-links a { font-size: 13px; font-weight: 650; color: rgba(255,255,255,.88); transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 999px; font-weight: 750; transition: .2s ease;
+    }
+    .nav-cta { padding: 13px 21px; background: var(--accent); font-size: 12px; white-space: nowrap; }
+    .nav-cta:hover, .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .menu-toggle { display: none; }
+    .hero-main {
+      width: min(var(--content), calc(100% - 64px));
+      margin: auto;
+      padding: 78px 0 110px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .72fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 100px);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px 6px 7px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.94); font-size: 12px; font-weight: 700; margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow span { background: var(--accent); padding: 7px 13px; border-radius: 999px; letter-spacing: .04em; }
+    h1 { margin: 0; max-width: 720px; font-size: clamp(40px, 5.1vw, 68px); line-height: 1.04; letter-spacing: -.045em; font-weight: 790; }
+    h1 em { font-style: normal; color: #e7edf4; font-weight: 450; }
+    .intro { max-width: 650px; margin: 24px 0 29px; color: rgba(255,255,255,.83); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.75; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
+    .btn { min-height: 50px; padding: 0 23px; font-size: 13px; }
+    .btn-primary { background: var(--accent); box-shadow: 0 10px 25px rgba(243,79,80,.2); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.55); background: rgba(7,18,31,.2); }
+    .btn-outline:hover { background: rgba(255,255,255,.13); }
+    .arrow { font-size: 17px; line-height: 1; }
+    .trust-line { display: flex; align-items: center; gap: 13px; margin-top: 32px; color: rgba(255,255,255,.75); font-size: 12px; }
+    .trust-icon { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; display: grid; place-items: center; color: white; font-size: 15px; }
+    .trust-line strong { display: block; color: white; font-size: 13px; margin-bottom: 2px; }
+    .side-card {
+      padding: 29px 29px 27px; border: 1px solid rgba(255,255,255,.68);
+      border-radius: 24px; background: rgba(255,255,255,.95); color: var(--ink);
+      box-shadow: 0 24px 70px rgba(0,0,0,.22); backdrop-filter: blur(12px);
+    }
+    .side-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; font-weight: 800; }
+    .side-card h2 { font-size: 23px; line-height: 1.2; letter-spacing: -.03em; margin: 11px 0 9px; }
+    .side-card > p { margin: 0 0 22px; color: #697586; font-size: 13px; line-height: 1.6; }
+    .feature { display: flex; gap: 13px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #e9edf2; }
+    .feature-icon { flex: 0 0 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: #fff0ef; color: var(--accent); font-size: 16px; }
+    .feature strong { display: block; font-size: 13px; margin: 1px 0 4px; }
+    .feature small { display: block; color: #758091; font-size: 11px; line-height: 1.45; }
+    .stats {
+      width: min(var(--content), calc(100% - 64px)); margin: 0 auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,.22);
+      padding: 25px 0 30px;
+    }
+    .stat { padding: 0 28px; border-right: 1px solid rgba(255,255,255,.22); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font-size: clamp(23px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -.04em; margin-bottom: 7px; }
+    .stat span { display: block; color: rgba(255,255,255,.7); font-size: 10px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; line-height: 1.5; }
+    .content-section { color: var(--ink); padding: 86px 24px; }
+    .section-inner { width: min(100%, 960px); margin: 0 auto; text-align: center; }
+    .section-inner .eyebrow-light { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .section-inner h2 { margin: 12px 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; }
+    .section-inner p { max-width: 680px; margin: 0 auto; color: #667386; line-height: 1.75; }
+    .contact-strip { background: #101e30; color: white; padding: 54px 24px; text-align: center; }
+    .contact-strip h2 { margin: 0 0 12px; font-size: clamp(25px, 3.5vw, 36px); }
+    .contact-strip p { margin: 0 auto 22px; color: #c4ceda; max-width: 620px; line-height: 1.6; font-size: 14px; }
+    footer { background: #0b1625; color: #9eacbc; padding: 20px 24px; text-align: center; font-size: 11px; }
+    @media (max-width: 900px) {
+      .hero { min-height: auto; }
+      .hero-main { grid-template-columns: 1fr; gap: 35px; padding: 70px 0 65px; }
+      .hero-copy { max-width: 720px; }
+      .side-card { max-width: 540px; }
+      .stats { margin-top: 0; }
+    }
+    @media (max-width: 680px) {
+      .nav-wrap, .hero-main, .stats { width: min(100% - 40px, var(--content)); }
+      .navbar { min-height: 72px; }
+      .brand { font-size: 11px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .menu-toggle { display: block; position: absolute; opacity: 0; pointer-events: none; }
+      .menu-button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; cursor: pointer; font-size: 22px; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: rgba(10,23,39,.97); flex-direction: column; align-items: stretch; gap: 0; box-shadow: 0 18px 35px rgba(0,0,0,.25); }
+      .nav-links a { padding: 13px 8px; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .nav-links a:last-child { border: 0; }
+      .menu-toggle:checked ~ .nav-links { display: flex; }
+      .hero-main { padding: 55px 0 48px; }
+      .eyebrow { font-size: 10px; margin-bottom: 19px; }
+      h1 { font-size: clamp(38px, 11vw, 54px); }
+      .intro { font-size: 14px; line-height: 1.7; margin: 19px 0 24px; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .btn { width: 100%; }
+      .trust-line { margin-top: 25px; }
+      .side-card { padding: 23px 21px; border-radius: 20px; }
+      .side-card h2 { font-size: 21px; }
+      .stats { grid-template-columns: 1fr; padding: 10px 0 25px; }
+      .stat, .stat:first-child { padding: 17px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .stat:last-child { border: 0; }
+      .stat strong { font-size: 25px; margin-bottom: 4px; }
+      .content-section { padding: 65px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
 </head>
 <body>
-
-<header>
- <nav class="nav" aria-label="Principal">
-  <a class="brand" href="#inicio"><img src="img/logo-h.jpeg" alt="SURETRADE Gestión Empresarial"><span>SURETRADE S.A.C.<br>Gestión Empresarial</span></a>
-  <div class="links">
-   <a href="#servicios">Servicios</a>
-   <a href="#importacion">Importación</a>
-   <a href="#exportacion">Exportación</a>
-   <a href="#marcas">Marcas</a>
-   <a href="#ponencias">Ponencias</a>
-   <a href="#nosotros">Nosotros</a>
-   <a href='/simulador'>Simulador</a>
-   <a href='/enlaces'>Enlaces útiles</a>
-   <a class="btn b-yel" href="#contacto">Contáctanos</a>
-  </div>
- </nav>
-</header>
-
-<section class="band hero" id="inicio">
- <div class="wrap">
-  <div>
-   <div class="flag"><i></i> Del Perú para el mundo</div>
-   <h1>Más que mover mercancías, <b>construimos negocios internacionales</b></h1>
-   <p class="lead">Importaciones, exportaciones, aduanas, registro de marca y capacitaciones. Transformamos la incertidumbre en decisiones para que hagas negocios con el mundo.</p>
-   <div class="cta">
-    <a class="btn b-yel" href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener">Agenda una reunión de 30 min</a>
-    <a class="btn b-out" href="https://wa.me/51991956759?text=Hola%20Pedro%2C%20tengo%20un%20proyecto%20de%20importaci%C3%B3n%20o%20exportaci%C3%B3n" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-   </div>
-   <div class="stats">
-    <div><strong>+20 años</strong><span>de experiencia en comercio exterior y aduanas</span></div>
-    <div><strong>3 países</strong><span>aliados directos en China, EE.UU. y Chile</span></div>
-    <div><strong>360°</strong><span>del proveedor al almacén, del Perú al destino</span></div>
-   </div>
-  </div>
-  <div class="art" aria-hidden="true">
-   <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet">
-    <circle cx="200" cy="230" r="190" fill="#ffffff10"/>
-    <circle cx="200" cy="230" r="140" fill="none" stroke="#ffffff22" stroke-width="1.5"/>
-    <path class="route" d="M40 120 Q200 -10 370 150" fill="none" stroke="#f7b500" stroke-width="3"/>
-    <path class="route" d="M20 330 Q210 470 385 300" fill="none" stroke="#17a058" stroke-width="3"/>
-    <g fill="#f7b500"><rect x="330" y="380" width="54" height="26" rx="3"/><rect x="330" y="410" width="54" height="26" rx="3" fill="#17a058"/><rect x="272" y="410" width="54" height="26" rx="3" fill="#fff"/></g>
-    <g stroke="#0b3a9c" stroke-width="2" opacity=".5"><path d="M343 383v20M357 383v20M371 383v20M343 413v20M357 413v20M371 413v20M285 413v20M299 413v20M313 413v20"/></g>
-   </svg>
-   <div class="photo"><img src="img/pedro.jpeg" alt=""></div>
-   <div class="tag t1"><i style="background:#d91e2b"></i>China</div>
-   <div class="tag t2"><i style="background:#0b3a9c"></i>Estados Unidos</div>
-   <div class="tag t3"><i style="background:#17a058"></i>Chile</div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="servicios">
- <div class="wrap">
-  <h2>Nuestros servicios</h2>
-  <p class="lead">Gestión empresarial y comercio exterior con acompañamiento de principio a fin.</p>
-  <div class="grid" id="svcGrid"></div>
- </div>
-</section>
-
-<section class="band soft" id="importacion">
- <div class="wrap split">
-  <div class="pic"><img src="img/china.jpeg" alt="Proveedores en China para tus importaciones – SURETRADE"></div>
-  <div>
-   <span class="kicker k-red">Importación desde China a Perú</span>
-   <h2>Proveedores confiables en China, del proveedor a tu almacén</h2>
-   <p class="lead">Encontramos a los mejores proveedores, negociamos por ti y te acompañamos en todo el proceso de importación con seguridad y eficiencia.</p>
-   <ul class="check">
-    <li>Búsqueda y selección de proveedores</li>
-    <li>Evaluación y verificación de fábricas</li>
-    <li>Negociación de precios y condiciones</li>
-    <li>Inspección de calidad en origen</li>
-    <li>Coordinación logística internacional</li>
-    <li>Asesoría en importación y aduanas</li>
-   </ul>
-   <p class="quote">Importa con inteligencia, importa con SURETRADE.</p>
-  </div>
- </div>
-</section>
-
-<section class="band" id="maquinaria">
- <div class="wrap split rev">
-  <div class="pic"><img src="img/maquinarias.jpeg" alt="Importa desde China maquinaria, equipos y productos"></div>
-  <div>
-   <span class="kicker k-yel">Maquinaria, equipos y productos</span>
-   <h2>Importamos lo que tu empresa necesita</h2>
-   <p class="lead">Maquinaria para minería, agroindustria, construcción, fitness y emprendimientos. Gestionamos cada etapa con respaldo profesional para reducir riesgos y optimizar tiempos y costos.</p>
-   <ul class="check">
-    <li>Partners directos en China</li>
-    <li>Gestión integral de la importación</li>
-    <li>Evaluación de proveedores</li>
-    <li>Acompañamiento hasta la entrega</li>
-   </ul>
-   <div class="row"><a class="btn b-blue" href="https://wa.me/51991956759?text=Hola%2C%20quiero%20importar%20maquinaria%20desde%20China" target="_blank" rel="noopener">Cotizar mi importación</a></div>
-  </div>
- </div>
-</section>
-
-<section class="band soft" id="usa">
- <div class="wrap split">
-  <div class="pic" style="max-width:520px"><img src="img/ys21.jpeg" alt="YS21 y SURETRADE – traemos tu carga de Estados Unidos"></div>
-  <div>
-   <span class="kicker k-blue">Alianza YS21 · Estados Unidos</span>
-   <h2>Importa desde Estados Unidos a Perú desde montos pequeños</h2>
-   <p class="lead">Junto con YS21, empresa especializada en compras e importaciones desde Estados Unidos, ayudamos a emprendedores y empresas a acceder a productos del mercado estadounidense desde montos aproximados de US$200, según el producto y la operación.</p>
-   <div class="row"><a class="btn b-blue" href="https://wa.me/51991956759?text=Hola%2C%20quiero%20importar%20desde%20Estados%20Unidos" target="_blank" rel="noopener">Quiero traer mi carga de EE.UU.</a></div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="exportacion">
- <div class="wrap">
-  <span class="kicker k-grn">Servicio de exportación</span>
-  <h2>Perú al mundo: convertimos productos peruanos en oportunidades internacionales</h2>
-  <p class="lead">Ayudamos a empresas y productores peruanos a llevar sus productos a mercados internacionales, desde la evaluación inicial hasta la entrega en el país de destino.</p>
-  <ul class="check" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-   <li>Identificación de compradores y mercados internacionales</li>
-   <li>Evaluación del producto y requisitos de exportación</li>
-   <li>Investigación de mercados y oportunidades comerciales</li>
-   <li>Ficha técnica, costos y preparación de la oferta exportable</li>
-   <li>Documentación comercial y aduanera</li>
-   <li>Coordinación logística internacional</li>
-   <li>Gestión y asesoría aduanera</li>
-   <li>Revisión de permisos y certificaciones según producto y destino</li>
-   <li>Determinación de Incoterm y estructura de costos</li>
-   <li>Conexión con compradores y aliados internacionales</li>
-   <li>Seguimiento de la operación hasta destino</li>
-  </ul>
-  <div class="row"><a class="btn b-grn" href="https://wa.me/51991956759?text=Hola%2C%20quiero%20exportar%20mi%20producto" target="_blank" rel="noopener">Quiero exportar mi producto</a></div>
- </div>
-</section>
-
-<section class="band soft" id="marcas">
- <div class="wrap split">
-  <div>
-   <span class="kicker k-red">Registro de marca · INDECOPI</span>
-   <h2>De Perú al mundo, con una marca protegida</h2>
-   <p class="lead">Asesoría integral para desarrollar, proteger y preparar tu marca para la internacionalización.</p>
-   <ul class="check">
-    <li>Búsqueda y evaluación de antecedentes de marca</li>
-    <li>Registro de marca ante INDECOPI</li>
-    <li>Definición de la clase de productos o servicios</li>
-    <li>Protección de nombre, logotipo y signos distintivos</li>
-    <li>Preparación de la documentación</li>
-    <li>Orientación para proteger tu marca en mercados de destino</li>
-   </ul>
-   <p class="note">Según INDECOPI, el registro otorga al titular el derecho exclusivo de uso en el Perú por 10 años, renovables. La protección internacional se gestiona en cada país donde se desea proteger la marca.</p>
-  </div>
-  <div class="cbox" style="text-align:center;justify-items:center">
-   <svg viewBox="0 0 120 120" width="130" height="130" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#0b3a9c"/><circle cx="60" cy="60" r="40" fill="none" stroke="#f7b500" stroke-width="5"/><text x="60" y="76" text-anchor="middle" font-family="Anton,Impact" font-size="44" fill="#fff">®</text></svg>
-   <h3>10 años de protección en el Perú</h3>
-   <p style="color:var(--mute)">Te guiamos en cada paso para que tu nombre y tu logotipo estén protegidos antes de salir al mundo.</p>
-   <a class="btn b-blue" href="https://wa.me/51991956759?text=Hola%2C%20quiero%20registrar%20mi%20marca" target="_blank" rel="noopener">Registrar mi marca</a>
-  </div>
- </div>
-</section>
-
-<section class="band" id="ponencias">
- <div class="wrap">
-  <span class="kicker k-yel">Ponencias, webinars, talleres y capacitaciones</span>
-  <h2>Formamos a quienes hacen comercio exterior</h2>
-  <p class="lead">Cursos, talleres, webinars y conferencias para empresas, instituciones y universidades.</p>
-  <div class="topics"><span>Importación</span><span>Exportación</span><span>Aduanas</span><span>Logística internacional</span><span>Inteligencia artificial aplicada al comercio exterior</span></div>
-  <div class="gal" aria-label="Galería de ponencias">
-
-  <div class="gal-track">
-
-    <!-- Primera secuencia de fotografías -->
-    <div class="gal-group">
-
-      <figure>
-        <img src="img/adex.jpeg" alt="Ponencia en ADEX Escuela">
-        <figcaption>Ponencia en ADEX Escuela</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/adex1.jpeg" alt="ADEX Negocios Internacionales">
-        <figcaption>ADEX – Negocios Internacionales</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/capacitaciones.jpeg" alt="Conferencia de investigación de mercados">
-        <figcaption>Conferencia: investigación de mercados</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/enamm1.jpeg" alt="Capacitación en comercio exterior">
-        <figcaption>Capacitación en comercio exterior</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/adex2.jpeg" alt="Evento ADEX">
-        <figcaption>Evento ADEX</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/enamm.jpeg" alt="Escuela Nacional de Marina Mercante">
-        <figcaption>Escuela Nacional de Marina Mercante (ENAMM)</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/enamm2.jpeg" alt="Taller con estudiantes">
-        <figcaption>Taller con estudiantes</figcaption>
-      </figure>
-
+  <header class="hero" id="inicio">
+    <div class="nav-wrap">
+      <nav class="navbar" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Inicio">
+          <span class="brand-mark">↗</span><span>Comercio<br>Exterior</span>
+        </a>
+        <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Abrir menú">
+        <label class="menu-button" for="menu-toggle" aria-hidden="true">☰</label>
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#opiniones">Opiniones</a>
+          <a href="#preguntas">Preguntas</a>
+        </div>
+        <a class="nav-cta" href="#contacto">¡Solicita una cotización! <span class="arrow">↗</span></a>
+      </nav>
     </div>
 
-    <!-- Segunda secuencia para crear el efecto infinito -->
-    <div class="gal-group" aria-hidden="true">
+    <main class="hero-main">
+      <section class="hero-copy" aria-labelledby="main-title">
+        <div class="eyebrow"><span>COMERCIO EXTERIOR</span> Tu aliado estratégico</div>
+        <h1 id="main-title">Haz crecer tu negocio <em>con el respaldo de expertos en comercio exterior.</em></h1>
+        <p class="intro">Te ayudamos a importar, exportar y desarrollar tus operaciones comerciales con asesoría especializada, planificación estratégica y acompañamiento profesional. Desde la búsqueda de proveedores hasta la gestión aduanera y empresarial, somos tu aliado para hacer negocios con el mundo.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contacto">Solicita una cotización gratuita <span class="arrow">→</span></a>
+          <a class="btn btn-outline" href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener noreferrer">Agenda una asesoría <span class="arrow">↗</span></a>
+        </div>
+        <div class="trust-line">
+          <span class="trust-icon">✦</span>
+          <span><strong>Experiencia que impulsa tus operaciones</strong>Asesoría cercana para tomar mejores decisiones.</span>
+        </div>
+      </section>
 
-      <figure>
-        <img src="img/adex.jpeg" alt="">
-        <figcaption>Ponencia en ADEX Escuela</figcaption>
-      </figure>
+      <aside class="side-card" aria-label="Acompañamiento integral">
+        <span class="side-kicker">Tu operación, en buenas manos</span>
+        <h2>Más claridad para hacer negocios con el mundo.</h2>
+        <p>Conectamos estrategia, conocimiento y gestión para que avances con confianza en cada etapa.</p>
+        <div class="feature">
+          <span class="feature-icon">⌕</span>
+          <span><strong>Planificación estratégica</strong><small>Evalúa oportunidades y prepara tu operación.</small></span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⇄</span>
+          <span><strong>Importaciones y exportaciones</strong><small>Orientación para tus negocios internacionales.</small></span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">▤</span>
+          <span><strong>Gestión aduanera y empresarial</strong><small>Acompañamiento profesional en tus procesos.</small></span>
+        </div>
+      </aside>
+    </main>
 
-      <figure>
-        <img src="img/adex1.jpeg" alt="">
-        <figcaption>ADEX – Negocios Internacionales</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/capacitaciones.jpeg" alt="">
-        <figcaption>Conferencia: investigación de mercados</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/enamm1.jpeg" alt="">
-        <figcaption>Capacitación en comercio exterior</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/adex2.jpeg" alt="">
-        <figcaption>Evento ADEX</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/enamm.jpeg" alt="">
-        <figcaption>Escuela Nacional de Marina Mercante (ENAMM)</figcaption>
-      </figure>
-
-      <figure>
-        <img src="img/enamm2.jpeg" alt="">
-        <figcaption>Taller con estudiantes</figcaption>
-      </figure>
-
+    <div class="stats" aria-label="Experiencia y alcance">
+      <div class="stat"><strong>+14 años</strong><span>De trayectoria profesional<br>en comercio exterior y aduanas</span></div>
+      <div class="stat"><strong>China · EE. UU. · Chile</strong><span>Conexiones y oportunidades<br>comerciales internacionales</span></div>
+      <div class="stat"><strong>De inicio a fin</strong><span>Acompañamiento integral<br>en cada etapa de tu operación</span></div>
     </div>
+  </header>
 
-  </div>
-
-</div>
- </div>
-</section>
-
-<section class="band soft" id="quimba">
- <div class="wrap split rev">
-  <div class="pic" style="max-width:360px;justify-self:center"><img src="img/quimba.jpeg" alt="Plataforma Quimba"></div>
-  <div>
-   <span class="kicker k-grn">Plataforma Quimba · eBooks</span>
-   <h2>Libros virtuales para aprender a importar y exportar</h2>
-   <p class="lead">Encuentra nuestros libros y materiales digitales sobre comercio exterior en la tienda de Quimba.</p>
-   <div class="row"><a class="btn b-grn" href="https://payhip.com/quimbastore" target="_blank" rel="noopener">Ir a la tienda Quimba</a></div>
-  </div>
- </div>
-</section>
-
-<section class="band about" id="nosotros">
- <div class="wrap split">
-  <div class="pic"><img src="img/ponencia.jpeg" alt="Pedro Maceda – especialista en comercio exterior y aduanas"></div>
-  <div>
-   <h2>Pedro Maceda Rasmussen</h2>
-   <p class="lead">Director Ejecutivo de SURETRADE S.A.C. Especialista en comercio exterior y aduanas con más de 20 años de experiencia. Docente, conferencista y autor de libros, creador de una metodología para importadores. Miembro de BNI Elige.</p>
-   <div class="cred">
-    <div>Comercio exterior y aduanas<small>Más de 20 años de experiencia</small></div>
-    <div>Autor de libros<small>Gestor empresarial y consultor</small></div>
-    <div>Docente y conferencista<small>ADEX, ENAMM y universidades</small></div>
-    <div>Alianzas internacionales<small>China, Estados Unidos y Chile</small></div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="simulador">
- <div class="wrap split rev">
-  <div class="cbox" style="background:#0A1A3F;border-color:#0A1A3F;color:#fff;justify-items:start">
-   <span style="font-size:14px;color:#C9D3EE;font-weight:600">Ejemplo de resultado</span>
-   <b style="font:400 56px/1 Anton,Impact,sans-serif;color:#F7B500">S/ 25.70</b>
-   <span style="color:#C9D3EE">costo unitario puesto en almacén, con tributos, flete, seguro y gastos locales</span>
-  </div>
-  <div>
-   <span class="kicker k-yel">Simulador de costos de importación</span>
-   <h2>¿Cuánto cuesta realmente importar tu producto al Perú?</h2>
-   <p class="lead">Calcula en minutos el valor CIF, ad valorem, IGV, IPM, percepción, gastos logísticos, costo total y costo unitario. Antes de comprar, conoce cuánto te costará importar.</p>
-   <div class="row"><a class='btn b-blue' href='/simulador'>Abrir el simulador</a><a class="btn b-out" href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener" style="color:var(--blue)">Pedir un análisis completo</a></div>
-  </div>
- </div>
-</section>
-
-<section class="band soft" id="enlaces">
- <div class="wrap split">
-  <div>
-   <span class="kicker k-blue">Portal de enlaces · Gratis para nuestros clientes</span>
-   <h2>Todas las páginas de comercio exterior y aduanas en un solo lugar</h2>
-   <p class="lead">SUNAT, VUCE, PROMPERÚ, Exportemos.pe, SENASA, DIGESA, INDECOPI, Trade Map, OMC, aduanas de China y EE.UU., proveedores y logística internacional: más de 50 enlaces del Perú y del mundo, con buscador, a un clic.</p>
-   <div class="row"><a class='btn b-blue' href='/enlaces'>Abrir el portal de enlaces</a></div>
-  </div>
-  <div class="cbox" style="justify-items:start">
-   <h3>¿Qué encontrarás?</h3>
-   <ul class="check" style="grid-template-columns:minmax(0,1fr);margin-top:6px">
-    <li>Aduanas y tributos del Perú</li>
-    <li>Permisos y certificaciones</li>
-    <li>Promoción de exportaciones</li>
-    <li>Estadísticas y aranceles del mundo</li>
-    <li>Proveedores, ferias y logística</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<section class="band" id="contacto">
- <div class="wrap">
-  <h2>¿Tienes un proyecto de importación o exportación?</h2>
-  <p class="lead">Conversemos y evaluemos juntos la mejor estrategia para llevarlo adelante. Agenda una reunión virtual o presencial de 30 minutos.</p>
-  <div class="contact">
-   <div class="cbox">
-    <div class="line"><span class="ic" style="background:var(--yel);color:#1a1300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><small>Agenda digital</small><a href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener">zcal.co/pedromaceda/30min</a></div></div>
-    <div class="line"><span class="ic" style="background:#25d366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span><div><small>WhatsApp / Celular</small><a href="https://wa.me/51991956759" target="_blank" rel="noopener">+51 991 956 759</a></div></div>
-    <div class="line"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Correos</small><b>gerencia@suretrade.online</b><br><b>macedarasmussenpedro@gmail.com</b></div></div>
-    <div class="row" style="margin-top:4px">
-     <a class="btn b-yel" href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener">Agendar reunión</a>
-     <a class="btn b-grn" href="https://wa.me/51991956759" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-     <button class="btn b-out" type="button" id="copy" style="background:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:700">Copiar correo</button>
-    </div>
-   </div>
-   <div class="qr"><img src="img/qr.jpeg" alt="Código QR de contacto de Pedro Maceda"><b>Escanea y guarda el contacto</b><p style="font-size:14px;color:#4a5572">Pedro Maceda · SURETRADE S.A.C.</p></div>
-  </div>
- </div>
-</section>
-
-<footer>
- <strong>SURETRADE S.A.C. – Gestiones Empresariales</strong>
- Del Perú para el mundo · +51 991 956 759 · gerencia@suretrade.online · macedarasmussenpedro@gmail.com
-</footer>
-
-<a class="wa" href="https://wa.me/51991956759" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
-
-<script>
-{
-const I={
- imp:'<path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
- exp:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
- adu:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
- cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
- prov:'<path d="M7 11l3-3 4 1 3-3 4 4-4 4-3-1-3 3z"/><path d="M3 13l4 4"/>',
- ges:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'};
-const S=[
- ['imp','var(--blue)','Importaciones: del proveedor al almacén','Planificación y gestión integral de importaciones desde China, Estados Unidos y otros mercados.','#importacion'],
- ['exp','var(--grn)','Exportaciones: del Perú al mundo','Oferta exportable, búsqueda de mercados y compradores, documentación, logística y gestión aduanera.','#exportacion'],
- ['adu','var(--red)','Consultoría en comercio exterior y aduanas','Clasificación arancelaria, valoración, tributos, procedimientos aduaneros, permisos y gestión de riesgos.','#contacto'],
- ['cap','#c98f00','Ponencias y capacitaciones','Cursos, talleres, webinars y conferencias, incluida la inteligencia artificial aplicada al comercio exterior.','#ponencias'],
- ['prov','var(--blue)','Proveedores y compradores internacionales','Identificación, evaluación y conexión con potenciales proveedores y clientes internacionales.','#importacion'],
- ['ges','var(--grn)','Gestión empresarial','Constitución, formalización, marcas, fichas técnicas, permisos sectoriales y acompañamiento para crecer.','#marcas']];
-document.getElementById('svcGrid').innerHTML=S.map(([i,c,t,d,h])=>`<article class="svc"><div class="ic" style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><a href="${h}">Ver más →</a></article>`).join('');
-
-const cp=document.getElementById('copy');
-cp.onclick=async()=>{try{await navigator.clipboard.writeText('gerencia@suretrade.online');cp.textContent='¡Correo copiado!'}catch(e){cp.textContent='gerencia@suretrade.online'}setTimeout(()=>cp.textContent='Copiar correo',2500)};
-}
-</script>
+  <section class="content-section" id="servicios">
+    <div class="section-inner"><span class="eyebrow-light">Servicios</span><h2>Soluciones para conectar tu negocio con el mundo</h2><p>Asesoría en importaciones, exportaciones, gestión aduanera, planificación comercial y desarrollo empresarial.</p></div>
+  </section>
+  <section class="content-section" id="como-funciona" style="background:#eef2f7">
+    <div class="section-inner"><span class="eyebrow-light">Cómo funciona</span><h2>Te acompañamos en cada etapa</h2><p>Analizamos tus objetivos, identificamos oportunidades y trazamos contigo el camino para desarrollar tu operación comercial.</p></div>
+  </section>
+  <section class="content-section" id="nosotros">
+    <div class="section-inner"><span class="eyebrow-light">Nosotros</span><h2>Experiencia y conocimiento a tu servicio</h2><p>Un acompañamiento profesional que integra visión estratégica y conocimiento especializado en comercio exterior.</p></div>
+  </section>
+  <section class="content-section" id="opiniones" style="background:#eef2f7">
+    <div class="section-inner"><span class="eyebrow-light">Opiniones</span><h2>Relaciones construidas con confianza</h2><p>Próximamente compartiremos experiencias de clientes y proyectos acompañados.</p></div>
+  </section>
+  <section class="content-section" id="preguntas">
+    <div class="section-inner"><span class="eyebrow-light">Preguntas frecuentes</span><h2>¿Tienes una operación en mente?</h2><p>Conversemos sobre tus objetivos y las necesidades de tu negocio. Te ayudaremos a identificar los siguientes pasos.</p></div>
+  </section>
+  <section class="contact-strip" id="contacto">
+    <h2>Hagamos que tu próximo negocio cruce fronteras.</h2>
+    <p>Cuéntanos qué necesitas y conversemos sobre cómo podemos acompañarte.</p>
+    <a class="btn btn-primary" href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener noreferrer">Agenda una asesoría gratuita <span class="arrow">↗</span></a>
+  </section>
+  <footer>© 2026 · Comercio Exterior. Todos los derechos reservados.</footer>
+  <script>
+    // Cierra el menú móvil al seleccionar una sección.
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => { document.getElementById('menu-toggle').checked = false; });
+    });
+  </script>
 </body>
 </html>
