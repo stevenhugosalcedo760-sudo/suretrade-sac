@@ -1,0 +1,1118 @@
+
+/* =========================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --color-primario: #102f50;
+    --color-secundario: #176b9b;
+    --color-acento: #35b6d4;
+    --color-claro: #eaf5fa;
+    --color-fondo: #f7fafc;
+    --color-texto: #263746;
+    --color-gris: #637587;
+    --color-blanco: #ffffff;
+    --color-borde: #dce7ee;
+
+    --ancho-contenedor: 1180px;
+
+    --radio: 14px;
+    --radio-grande: 22px;
+
+    --sombra: 0 10px 35px rgba(16, 47, 80, 0.08);
+    --transicion: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--color-texto);
+    background: var(--color-blanco);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--color-primario);
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    margin-bottom: 24px;
+}
+
+h3 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.contenedor {
+    width: min(
+        var(--ancho-contenedor),
+        calc(100% - 48px)
+    );
+
+    margin: 0 auto;
+}
+
+section {
+    padding: 100px 0;
+}
+
+section:nth-of-type(even) {
+    background: var(--color-fondo);
+}
+
+section p {
+    color: var(--color-gris);
+}
+
+section a {
+    transition: var(--transicion);
+}
+
+
+/* =========================================
+   2. BOTONES GENERALES
+========================================= */
+
+.hero-botones,
+.contacto-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.hero-botones a,
+.servicio-contenido > a,
+.exportacion-contenido > a,
+.marca-contenido > a,
+.libros-contenido > a,
+.simulador-contenido > a,
+.seccion-introduccion > a,
+.contacto-botones a,
+.contacto-botones button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 24px;
+
+    background: var(--color-secundario);
+    color: var(--color-blanco);
+
+    border: 2px solid var(--color-secundario);
+    border-radius: 8px;
+
+    font-weight: 650;
+    font-size: 0.95rem;
+
+    transition: var(--transicion);
+}
+
+.hero-botones a:hover,
+.servicio-contenido > a:hover,
+.exportacion-contenido > a:hover,
+.marca-contenido > a:hover,
+.libros-contenido > a:hover,
+.simulador-contenido > a:hover,
+.seccion-introduccion > a:hover,
+.contacto-botones a:hover,
+.contacto-botones button:hover {
+    background: var(--color-primario);
+    border-color: var(--color-primario);
+    transform: translateY(-3px);
+}
+
+.hero-botones a:first-child {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-primario);
+}
+
+.hero-botones a:first-child:hover {
+    background: var(--color-blanco);
+    border-color: var(--color-blanco);
+}
+
+
+/* =========================================
+   3. ENCABEZADO Y NAVEGACIÓN
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: var(--color-blanco);
+    border-bottom: 1px solid var(--color-borde);
+
+    box-shadow: 0 3px 20px rgba(16, 47, 80, 0.04);
+}
+
+header .contenedor {
+    min-height: 86px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    color: var(--color-primario);
+    font-size: 1.45rem;
+    font-weight: 850;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    transition: var(--transicion);
+}
+
+nav a:hover {
+    color: var(--color-secundario);
+}
+
+
+/* =========================================
+   4. PRESENTACIÓN PRINCIPAL
+========================================= */
+
+#hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 110px 0 80px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(53, 182, 212, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f5fbff 0%,
+            #e6f4fa 55%,
+            #ffffff 100%
+        );
+}
+
+.hero-contenido {
+    max-width: 850px;
+}
+
+.hero-contenido > p:first-child,
+.seccion-introduccion > p:first-child,
+.servicio-contenido > p:first-child,
+.exportacion-contenido > p:first-child,
+.marca-contenido > p:first-child,
+.nosotros-contenido > p:first-child {
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--color-secundario);
+    font-size: 0.88rem;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-contenido h1 {
+    max-width: 850px;
+    margin-bottom: 26px;
+}
+
+.hero-contenido > p:not(:first-child) {
+    max-width: 650px;
+    font-size: 1.1rem;
+}
+
+.hero-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    margin-top: 70px;
+}
+
+.hero-estadisticas article {
+    padding: 28px;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(23, 107, 155, 0.12);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+}
+
+.hero-estadisticas h3 {
+    color: var(--color-secundario);
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+}
+
+.hero-estadisticas p {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+}
+
+.hero-paises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+.hero-paises span {
+    padding: 7px 16px;
+
+    background: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: 30px;
+
+    color: var(--color-primario);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   5. INTRODUCCIÓN DE SECCIONES
+========================================= */
+
+.seccion-introduccion {
+    max-width: 800px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.seccion-introduccion h2 {
+    margin-bottom: 20px;
+}
+
+.seccion-introduccion > p:last-of-type {
+    font-size: 1.05rem;
+}
+
+
+/* =========================================
+   6. SERVICIOS E IMPORTACIONES
+========================================= */
+
+#servicios {
+    background: var(--color-blanco);
+}
+
+.servicio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+
+    margin-bottom: 100px;
+}
+
+.servicio:last-child {
+    margin-bottom: 0;
+}
+
+.servicio:nth-of-type(even) .servicio-imagen {
+    order: 2;
+}
+
+.servicio-imagen {
+    overflow: hidden;
+    border-radius: var(--radio-grande);
+    background: var(--color-claro);
+    box-shadow: var(--sombra);
+}
+
+.servicio-imagen img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.servicio-imagen:hover img {
+    transform: scale(1.04);
+}
+
+.servicio-contenido h2 {
+    margin-bottom: 24px;
+}
+
+.servicio-contenido ul,
+.exportacion-contenido ul,
+.marca-contenido ul {
+    margin: 25px 0;
+}
+
+.servicio-contenido li,
+.exportacion-contenido li,
+.marca-contenido li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 13px;
+    color: var(--color-texto);
+}
+
+.servicio-contenido li::before,
+.exportacion-contenido li::before,
+.marca-contenido li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    color: var(--color-secundario);
+    font-weight: 800;
+}
+
+.servicio-contenido > p:last-of-type {
+    color: var(--color-secundario);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   7. EXPORTACIÓN
+========================================= */
+
+#exportacion {
+    background: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+#exportacion h2,
+#exportacion h3 {
+    color: var(--color-blanco);
+}
+
+#exportacion p,
+#exportacion li {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+#exportacion .contenedor {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.exportacion-imagen {
+    overflow: hidden;
+    border-radius: var(--radio-grande);
+}
+
+.exportacion-imagen img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+}
+
+.exportacion-contenido > p:first-child {
+    color: var(--color-acento);
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.exportacion-contenido h2 {
+    margin-bottom: 25px;
+}
+
+.exportacion-contenido li::before {
+    color: var(--color-acento);
+}
+
+.exportacion-contenido > a {
+    margin-top: 20px;
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-primario);
+}
+
+
+/* =========================================
+   8. REGISTRO DE MARCA
+========================================= */
+
+#marcas {
+    background:
+        linear-gradient(
+            135deg,
+            #f0f8fc,
+            #ffffff
+        );
+}
+
+.marca-contenido {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.marca-contenido ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 30px;
+
+    text-align: left;
+}
+
+.marca-contenido li {
+    padding: 18px 20px 18px 48px;
+
+    background: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+}
+
+.marca-contenido li::before {
+    left: 18px;
+}
+
+.marca-contenido h3 {
+    display: inline-block;
+
+    margin: 15px 0;
+    padding: 14px 24px;
+
+    color: var(--color-secundario);
+    background: var(--color-claro);
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   9. CAPACITACIONES
+========================================= */
+
+#capacitaciones {
+    background: var(--color-blanco);
+}
+
+.capacitaciones-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    margin-bottom: 50px;
+}
+
+.capacitaciones-categorias span {
+    padding: 12px 20px;
+
+    color: var(--color-primario);
+    background: var(--color-claro);
+    border-radius: 30px;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.capacitaciones-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.capacitaciones-galeria img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+
+/* =========================================
+   10. LIBROS DIGITALES
+========================================= */
+
+#libros {
+    background: var(--color-claro);
+}
+
+#libros .contenedor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.libros-imagen img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+.libros-contenido h2 {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   11. SOBRE NOSOTROS
+========================================= */
+
+#nosotros {
+    background: var(--color-blanco);
+}
+
+#nosotros .contenedor {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra);
+}
+
+.nosotros-contenido h2 {
+    margin-bottom: 25px;
+}
+
+.nosotros-contenido ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.nosotros-contenido li {
+    padding: 20px;
+
+    background: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+
+    font-size: 0.9rem;
+}
+
+.nosotros-contenido li strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-primario);
+}
+
+
+/* =========================================
+   12. SIMULADOR
+========================================= */
+
+#simulador {
+    background:
+        linear-gradient(
+            135deg,
+            #e6f4fa,
+            #f7fafc
+        );
+}
+
+.simulador-contenido {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.simulador-contenido > p:first-child {
+    color: var(--color-secundario);
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.simulador-contenido h3 {
+    display: inline-block;
+
+    margin: 20px 0;
+    padding: 25px 50px;
+
+    color: var(--color-blanco);
+    background: var(--color-primario);
+    border-radius: var(--radio);
+
+    font-size: 2.8rem;
+}
+
+.simulador-contenido h2 {
+    margin-top: 30px;
+}
+
+.simulador-contenido > a {
+    margin: 12px 5px 0;
+}
+
+
+/* =========================================
+   13. ENLACES ÚTILES
+========================================= */
+
+#enlaces {
+    background: var(--color-blanco);
+}
+
+#enlaces .contenedor {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.enlaces-categorias {
+    padding: 35px;
+
+    background: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+}
+
+.enlaces-categorias h3 {
+    margin-bottom: 25px;
+}
+
+.enlaces-categorias li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto);
+}
+
+.enlaces-categorias li:last-child {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   14. CONTACTO
+========================================= */
+
+#contacto {
+    background: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+#contacto h2,
+#contacto h3 {
+    color: var(--color-blanco);
+}
+
+#contacto p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#contacto .contenedor {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.contacto-contenido h2 {
+    margin-bottom: 25px;
+}
+
+.contacto-opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+
+    margin-top: 40px;
+}
+
+.contacto-opciones > div {
+    padding: 24px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+}
+
+.contacto-opciones h3 {
+    font-size: 1.05rem;
+}
+
+.contacto-opciones a {
+    display: block;
+    margin-top: 8px;
+
+    color: var(--color-acento);
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+}
+
+.contacto-opciones a:hover {
+    color: var(--color-blanco);
+}
+
+.contacto-botones a,
+.contacto-botones button {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-primario);
+}
+
+.contacto-botones a:hover,
+.contacto-botones button:hover {
+    background: var(--color-blanco);
+    border-color: var(--color-blanco);
+}
+
+.contacto-qr {
+    text-align: center;
+}
+
+.contacto-qr img {
+    width: 100%;
+    max-width: 260px;
+
+    margin: 0 auto 20px;
+    padding: 15px;
+
+    background: var(--color-blanco);
+    border-radius: var(--radio);
+}
+
+.contacto-qr p {
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   15. PIE DE PÁGINA
+========================================= */
+
+footer {
+    padding: 45px 0;
+    background: #09223a;
+    color: var(--color-blanco);
+}
+
+footer .contenedor {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-logo a {
+    color: var(--color-blanco);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+footer p {
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+.footer-contacto {
+    text-align: center;
+}
+
+.footer-copy {
+    text-align: right;
+}
+
+
+/* =========================================
+   16. TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    header .contenedor {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .servicio {
+        gap: 40px;
+    }
+
+    #exportacion .contenedor,
+    #libros .contenedor,
+    #nosotros .contenedor,
+    #enlaces .contenedor,
+    #contacto .contenedor {
+        gap: 40px;
+    }
+}
+
+
+/* =========================================
+   17. CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    .contenedor {
+        width: min(
+            100% - 36px,
+            var(--ancho-contenedor)
+        );
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    header .contenedor {
+        align-items: center;
+    }
+
+    nav ul {
+        gap: 8px 14px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    #hero {
+        padding: 80px 0 60px;
+    }
+
+    .hero-contenido h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-contenido > p:not(:first-child) {
+        font-size: 1rem;
+    }
+
+    .hero-estadisticas {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 45px;
+    }
+
+    .hero-estadisticas article {
+        padding: 22px;
+    }
+
+    .hero-paises {
+        justify-content: center;
+    }
+
+    .seccion-introduccion {
+        margin-bottom: 40px;
+    }
+
+    .servicio,
+    #exportacion .contenedor,
+    #libros .contenedor,
+    #nosotros .contenedor,
+    #enlaces .contenedor,
+    #contacto .contenedor {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .servicio {
+        margin-bottom: 65px;
+    }
+
+    .servicio:nth-of-type(even) .servicio-imagen {
+        order: 0;
+    }
+
+    .servicio-imagen img {
+        height: 300px;
+    }
+
+    .exportacion-imagen img {
+        height: 350px;
+    }
+
+    .marca-contenido ul {
+        grid-template-columns: 1fr;
+    }
+
+    .capacitaciones-galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .capacitaciones-galeria img {
+        height: 260px;
+    }
+
+    .nosotros-imagen img {
+        height: 380px;
+    }
+
+    .nosotros-contenido ul {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto-opciones {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto-qr img {
+        max-width: 200px;
+    }
+
+    footer .contenedor {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .footer-contacto,
+    .footer-copy {
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   18. CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .contenedor {
+        width: calc(100% - 28px);
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    #hero {
+        padding: 65px 0 50px;
+    }
+
+    .hero-contenido h1 {
+        font-size: 2.1rem;
+    }
+
+    .hero-botones {
+        flex-direction: column;
+    }
+
+    .hero-botones a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-estadisticas h3 {
+        font-size: 1.6rem;
+    }
+
+    .servicio-imagen img {
+        height: 240px;
+    }
+
+    .exportacion-imagen img {
+        height: 270px;
+    }
+
+    .simulador-contenido h3 {
+        padding: 20px 30px;
+        font-size: 2.2rem;
+    }
+
+    .simulador-contenido > a {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .contacto-botones {
+        flex-direction: column;
+    }
+
+    .contacto-botones a,
+    .contacto-botones button {
+        width: 100%;
+    }
+
+}
