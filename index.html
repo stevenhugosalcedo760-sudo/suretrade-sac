@@ -175,9 +175,71 @@
   <h2>Formamos a quienes hacen comercio exterior</h2>
   <p class="lead">Cursos, talleres, webinars y conferencias para empresas, instituciones y universidades.</p>
   <div class="topics"><span>Importación</span><span>Exportación</span><span>Aduanas</span><span>Logística internacional</span><span>Inteligencia artificial aplicada al comercio exterior</span></div>
-  <div class="gal" id="gal" tabindex="0" aria-label="Galería de ponencias"></div>
-  <div class="gnav"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button></div>
- </div>
+  <div class="gal" aria-label="Galería de ponencias">
+  <div class="gal-track">
+    <div class="gal-group">
+      <figure>
+        <img src="img/adex.jpeg" alt="Ponencia en ADEX Escuela">
+        <figcaption>Ponencia en ADEX Escuela</figcaption>
+      </figure>
+      <figure>
+        <img src="img/adex1.jpeg" alt="ADEX – Negocios Internacionales">
+        <figcaption>ADEX – Negocios Internacionales</figcaption>
+      </figure>
+      <figure>
+        <img src="img/capacitaciones.jpeg" alt="Conferencia: investigación de mercados">
+        <figcaption>Conferencia: investigación de mercados</figcaption>
+      </figure>
+      <figure>
+        <img src="img/enamm1.jpeg" alt="Capacitación en comercio exterior">
+        <figcaption>Capacitación en comercio exterior</figcaption>
+      </figure>
+      <figure>
+        <img src="img/adex2.jpeg" alt="Evento ADEX">
+        <figcaption>Evento ADEX</figcaption>
+      </figure>
+      <figure>
+        <img src="img/enamm.jpeg" alt="Escuela Nacional de Marina Mercante">
+        <figcaption>Escuela Nacional de Marina Mercante (ENAMM)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/enamm2.jpeg" alt="Taller con estudiantes">
+        <figcaption>Taller con estudiantes</figcaption>
+      </figure>
+    </div>
+
+    <div class="gal-group" aria-hidden="true">
+      <figure>
+        <img src="img/adex.jpeg" alt="">
+        <figcaption>Ponencia en ADEX Escuela</figcaption>
+      </figure>
+      <figure>
+        <img src="img/adex1.jpeg" alt="">
+        <figcaption>ADEX – Negocios Internacionales</figcaption>
+      </figure>
+      <figure>
+        <img src="img/capacitaciones.jpeg" alt="">
+        <figcaption>Conferencia: investigación de mercados</figcaption>
+      </figure>
+      <figure>
+        <img src="img/enamm1.jpeg" alt="">
+        <figcaption>Capacitación en comercio exterior</figcaption>
+      </figure>
+      <figure>
+        <img src="img/adex2.jpeg" alt="">
+        <figcaption>Evento ADEX</figcaption>
+      </figure>
+      <figure>
+        <img src="img/enamm.jpeg" alt="">
+        <figcaption>Escuela Nacional de Marina Mercante (ENAMM)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/enamm2.jpeg" alt="">
+        <figcaption>Taller con estudiantes</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
 </section>
 
 <section class="band soft" id="quimba">
@@ -289,17 +351,10 @@ const S=[
  ['prov','var(--blue)','Proveedores y compradores internacionales','Identificación, evaluación y conexión con potenciales proveedores y clientes internacionales.','#importacion'],
  ['ges','var(--grn)','Gestión empresarial','Constitución, formalización, marcas, fichas técnicas, permisos sectoriales y acompañamiento para crecer.','#marcas']];
 document.getElementById('svcGrid').innerHTML=S.map(([i,c,t,d,h])=>`<article class="svc"><div class="ic" style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><a href="${h}">Ver más →</a></article>`).join('');
-const G=[['adex.jpeg','Ponencia en ADEX Escuela'],['adex1.jpeg','ADEX – Negocios Internacionales'],['capacitaciones.jpeg','Conferencia: investigación de mercados'],['enamm1.jpeg','Capacitación en comercio exterior'],['adex2.jpeg','Evento ADEX'],['enamm.jpeg','Escuela Nacional de Marina Mercante (ENAMM)'],['enamm2.jpeg','Taller con estudiantes']];
-const gal=document.getElementById('gal');
-gal.innerHTML=G.map(([f,c])=>`<figure><img src="img/${f}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
-const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
-document.getElementById('prev').onclick=()=>step(-1);
-document.getElementById('next').onclick=()=>step(1);
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
 const cp=document.getElementById('copy');
 cp.onclick=async()=>{try{await navigator.clipboard.writeText('gerencia@suretrade.online');cp.textContent='¡Correo copiado!'}catch(e){cp.textContent='gerencia@suretrade.online'}setTimeout(()=>cp.textContent='Copiar correo',2500)};
 }
 </script>
-     <script src="script.js"></script>
 </body>
 </html>
