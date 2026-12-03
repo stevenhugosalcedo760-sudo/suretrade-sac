@@ -93,8 +93,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:4px;width:18px;heigh
 .gnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}*/
 
 /* GALERÍA INFINITA */
-/* GALERÍA INFINITA */
-
+/* Ruleta horizontal */
 .gal {
   width: 100%;
   overflow: hidden;
@@ -102,22 +101,26 @@ ul.check li::before{content:"";position:absolute;left:0;top:4px;width:18px;heigh
   padding: 6px 0 14px;
 }
 
-/* Contenedor animado */
+/* Una sola fila que se desplaza */
 .gal-track {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   width: max-content;
   animation: galeria-infinita 35s linear infinite;
 }
 
-/* Cada grupo contiene las 7 fotografías */
+/* Las tarjetas se mantienen en una fila */
 .gal-group {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   flex-shrink: 0;
   gap: 16px;
   padding-right: 16px;
 }
 
-/* Tarjetas */
+/* Tamaño de las tarjetas */
 .gal figure {
   flex: 0 0 min(78vw, 440px);
   margin: 0;
@@ -127,22 +130,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:4px;width:18px;heigh
   border: 1px solid var(--line);
 }
 
-/* Fotografías */
-.gal img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-/* Descripciones */
-.gal figcaption {
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--mute);
-}
-
-/* Desplazamiento infinito */
+/* Movimiento horizontal */
 @keyframes galeria-infinita {
   from {
     transform: translateX(0);
@@ -153,32 +141,9 @@ ul.check li::before{content:"";position:absolute;left:0;top:4px;width:18px;heigh
   }
 }
 
-/* Detener el movimiento al pasar el mouse */
+/* Pausar al pasar el mouse */
 .gal:hover .gal-track {
   animation-play-state: paused;
-}
-
-/* Detener también al navegar con teclado */
-.gal:focus-within .gal-track {
-  animation-play-state: paused;
-}
-
-/* Adaptación para celulares */
-@media (max-width: 600px) {
-  .gal figure {
-    flex-basis: 82vw;
-  }
-
-  .gal-track {
-    animation-duration: 28s;
-  }
-}
-
-/* Respetar la preferencia de movimiento reducido */
-@media (prefers-reduced-motion: reduce) {
-  .gal-track {
-    animation: none;
-  }
 }
 
 .topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
