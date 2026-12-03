@@ -15,6 +15,20 @@
     --white: #fff;
     --content: 1180px;
     }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+    
+    .brand-logo {
+        height: 55px;
+        width: 65px;
+        object-fit: contain;
+        display: block;
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -180,8 +194,12 @@
   <header class="hero" id="inicio">
     <div class="nav-wrap">
       <nav class="navbar" aria-label="Navegación principal">
-        <a class="brand" href="#inicio" aria-label="Inicio">
-          <span class="brand-mark">↗</span><span>Comercio<br>Exterior</span>
+        <a class="brand" href="#inicio" aria-label="SURE TRADE">
+            <img
+                src="img/Logo SureTrade.png"
+                alt="SURE TRADE - Gestión Empresarial"
+                class="brand-logo"
+            >
         </a>
         <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Abrir menú">
         <label class="menu-button" for="menu-toggle" aria-hidden="true">☰</label>
