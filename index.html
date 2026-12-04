@@ -178,11 +178,13 @@
       font-weight: 650;
     }
     
+    
     .quote-field input,
-    .quote-field select {
+    .quote-field select,
+    .quote-field textarea {
       width: 100%;
-      height: 44px;
-      padding: 0 14px;
+      min-height: 44px;
+      padding: 12px 14px;
       border: 1px solid #d8dce2;
       border-radius: 30px;
       background: #fff;
@@ -192,15 +194,25 @@
       outline: none;
     }
     
+    .quote-field textarea {
+      min-height: 78px;
+      resize: vertical;
+      border-radius: 13px;
+      line-height: 1.5;
+    }
+    
     .quote-field input:focus,
-    .quote-field select:focus {
+    .quote-field select:focus,
+    .quote-field textarea:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(217,154,69,.12);
     }
     
-    .quote-field input::placeholder {
+    .quote-field input::placeholder,
+    .quote-field textarea::placeholder {
       color: #a0a7b1;
     }
+
     
     .quote-consent {
       display: flex;
@@ -446,16 +458,20 @@
       </section>
 
       
-      <aside class="quote-card" aria-label="Formulario de cotización">
       
-        <span class="quote-kicker">Propuesta Recomendada</span>
+      <aside class="quote-card" aria-label="Formulario de contacto comercial">
       
-        <h2>Cuéntanos sobre tu proyecto</h2>
+        <span class="quote-kicker">CONTACTO COMERCIAL</span>
+      
+        <h2>¿Cómo podemos ayudarte?</h2>
       
         <p class="quote-description">
-          Déjanos tus datos y nos pondremos en contacto contigo
-          para evaluar cómo podemos ayudarte.
+          Cuéntanos qué necesitas y déjanos tus datos.
+          Nuestro equipo evaluará tu solicitud y se pondrá
+          en contacto contigo para orientarte.
         </p>
+      
+        <div class="quote-divider"></div>
       
         <form class="quote-form">
       
@@ -465,15 +481,20 @@
               type="text"
               id="nombre"
               name="nombre"
-              placeholder="Nombre y apellidos"
+              placeholder="Ingresa tu nombre completo"
               autocomplete="name"
               required>
           </div>
       
           <div class="quote-field">
             <label for="whatsapp">WhatsApp</label>
-            <input type="tel" id="whatsapp" name="whatsapp"
-              placeholder="+51 981 048 788" required>
+            <input
+              type="tel"
+              id="whatsapp"
+              name="whatsapp"
+              placeholder="+51 999 999 999"
+              autocomplete="tel"
+              required>
           </div>
       
           <div class="quote-field">
@@ -488,19 +509,24 @@
           </div>
       
           <div class="quote-field">
-            <label for="pais">País de origen</label>
-            <select id="pais" name="pais" required>
-              <option value="China">China</option>
-              <option value="Estados Unidos">Estados Unidos</option>
-              <option value="Chile">Chile</option>
-              <option value="Otro">Otro país</option>
-            </select>
+            <label for="producto">¿Qué producto deseas importar?</label>
+            <input
+              type="text"
+              id="producto"
+              name="producto"
+              placeholder="Ej. Maquinaria, ropa, café...">
           </div>
       
           <div class="quote-field">
-            <label for="producto">¿Qué producto deseas importar o buscar?</label>
-            <input type="text" id="producto" name="producto"
-              placeholder="Ej. Maquinaria, ropa, café...">
+            <label for="detalle">
+              Cuéntanos brevemente qué necesitas (opcional)
+            </label>
+            <textarea
+              id="detalle"
+              name="detalle"
+              rows="2"
+              placeholder="Agrega algún detalle que consideres importante...">
+            </textarea>
           </div>
       
           <button class="quote-submit" type="submit">
@@ -508,11 +534,12 @@
           </button>
       
           <p class="quote-note" id="quote-status" aria-live="polite">
-            Tus datos serán tratados de forma confidencial.
+            Tus datos serán tratados conforme a nuestra política de privacidad.
           </p>
       
         </form>
       </aside>
+
 
     </main>
 
