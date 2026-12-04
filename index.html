@@ -349,23 +349,84 @@
         </div>
       </section>
 
-      <aside class="side-card" aria-label="Acompañamiento integral">
-        <span class="side-kicker">Tu operación, en buenas manos</span>
-        <h2>Más claridad para hacer negocios con el mundo.</h2>
-        <p>Conectamos estrategia, conocimiento y gestión para que avances con confianza en cada etapa.</p>
-        <div class="feature">
-          <span class="feature-icon">⌕</span>
-          <span><strong>Planificación estratégica</strong><small>Evalúa oportunidades y prepara tu operación.</small></span>
-        </div>
-        <div class="feature">
-          <span class="feature-icon">⇄</span>
-          <span><strong>Importaciones y exportaciones</strong><small>Orientación para tus negocios internacionales.</small></span>
-        </div>
-        <div class="feature">
-          <span class="feature-icon">▤</span>
-          <span><strong>Gestión aduanera y empresarial</strong><small>Acompañamiento profesional en tus procesos.</small></span>
-        </div>
+      
+      <aside class="quote-card" aria-label="Formulario de cotización">
+      
+        <span class="quote-kicker">COTIZACIÓN GRATUITA</span>
+      
+        <h2>Cuéntanos sobre tu proyecto</h2>
+      
+        <p class="quote-description">
+          Déjanos tus datos y nos pondremos en contacto contigo
+          para evaluar cómo podemos ayudarte.
+        </p>
+      
+        <form class="quote-form">
+      
+          <div class="quote-field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre"
+              placeholder="Tu nombre" required>
+          </div>
+      
+          <div class="quote-field">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido"
+              placeholder="Tu apellido" required>
+          </div>
+      
+          <div class="quote-field">
+            <label for="whatsapp">WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp"
+              placeholder="+51 999 999 999" required>
+          </div>
+      
+          <div class="quote-field">
+            <label for="servicio">¿Qué servicio necesitas?</label>
+            <select id="servicio" name="servicio" required>
+              <option value="Importaciones">Importaciones</option>
+              <option value="Exportaciones">Exportaciones</option>
+              <option value="Asesoría aduanera">Asesoría aduanera</option>
+              <option value="Gestión empresarial">Gestión empresarial</option>
+              <option value="Otro">Otro servicio</option>
+            </select>
+          </div>
+      
+          <div class="quote-field">
+            <label for="pais">País de origen</label>
+            <select id="pais" name="pais" required>
+              <option value="China">China</option>
+              <option value="Estados Unidos">Estados Unidos</option>
+              <option value="Chile">Chile</option>
+              <option value="Otro">Otro país</option>
+            </select>
+          </div>
+      
+          <div class="quote-field">
+            <label for="producto">¿Qué producto deseas importar o buscar?</label>
+            <input type="text" id="producto" name="producto"
+              placeholder="Ej. Maquinaria, ropa, café...">
+          </div>
+      
+          <label class="quote-consent">
+            <input type="checkbox" id="autorizacion" required>
+            <span>
+              Autorizo a Suretrade a contactarme por WhatsApp
+              para atender mi solicitud.
+            </span>
+          </label>
+      
+          <button class="quote-submit" type="submit" disabled>
+            Solicitar cotización gratuita →
+          </button>
+      
+          <p class="quote-note">
+            Formulario de demostración. No envía ni almacena información.
+          </p>
+      
+        </form>
       </aside>
+
     </main>
 
     <div class="stats" aria-label="Experiencia y alcance">
