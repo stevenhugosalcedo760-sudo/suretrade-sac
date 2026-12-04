@@ -121,18 +121,130 @@
     .trust-line { display: flex; align-items: center; gap: 13px; margin-top: 32px; color: rgba(255,255,255,.75); font-size: 12px; }
     .trust-icon { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; display: grid; place-items: center; color: white; font-size: 15px; }
     .trust-line strong { display: block; color: white; font-size: 13px; margin-bottom: 2px; }
-    .side-card {
-      padding: 29px 29px 27px; border: 1px solid rgba(255,255,255,.68);
-      border-radius: 24px; background: rgba(255,255,255,.95); color: var(--ink);
-      box-shadow: 0 24px 70px rgba(0,0,0,.22); backdrop-filter: blur(12px);
+    
+    /* FORMULARIO DE COTIZACIÓN */
+    .quote-card {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 24px;
+      background: rgba(255,255,255,.97);
+      color: var(--ink);
+      box-shadow: 0 24px 70px rgba(0,0,0,.22);
+      backdrop-filter: blur(12px);
+      width: 100%;
+      max-width: 440px;
     }
-    .side-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; font-weight: 800; }
-    .side-card h2 { font-size: 23px; line-height: 1.2; letter-spacing: -.03em; margin: 11px 0 9px; }
-    .side-card > p { margin: 0 0 22px; color: #697586; font-size: 13px; line-height: 1.6; }
-    .feature { display: flex; gap: 13px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #e9edf2; }
-    .feature-icon { flex: 0 0 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: #fff0ef; color: var(--accent); font-size: 16px; }
-    .feature strong { display: block; font-size: 13px; margin: 1px 0 4px; }
-    .feature small { display: block; color: #758091; font-size: 11px; line-height: 1.45; }
+    
+    .quote-kicker {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #e4f5e9;
+      color: #24834c;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+    
+    .quote-card h2 {
+      font-size: 23px;
+      line-height: 1.2;
+      margin: 12px 0 6px;
+      letter-spacing: -.03em;
+    }
+    
+    .quote-description {
+      color: #758091;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+    
+    .quote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    
+    .quote-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .quote-field label {
+      color: #465263;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    
+    .quote-field input,
+    .quote-field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid #d8dce2;
+      border-radius: 30px;
+      background: #fff;
+      color: #273447;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    
+    .quote-field input:focus,
+    .quote-field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217,154,69,.12);
+    }
+    
+    .quote-field input::placeholder {
+      color: #a0a7b1;
+    }
+    
+    .quote-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #465263;
+      font-size: 12px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    
+    .quote-consent input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+    
+    .quote-submit {
+      width: 100%;
+      min-height: 43px;
+      border: none;
+      border-radius: 30px;
+      background: var(--accent);
+      color: white;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    
+    .quote-submit:disabled {
+      background: #ededed;
+      color: #929292;
+      cursor: not-allowed;
+    }
+    
+    .quote-note {
+      text-align: center;
+      color: #89919d;
+      font-size: 10px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
     .stats {
       width: min(var(--content), calc(100% - 64px)); margin: 0 auto 0;
       display: grid; grid-template-columns: repeat(3, 1fr);
@@ -157,7 +269,9 @@
       .hero { min-height: auto; }
       .hero-main { grid-template-columns: 1fr; gap: 35px; padding: 70px 0 65px; }
       .hero-copy { max-width: 720px; }
-      .side-card { max-width: 540px; }
+      .quote-card {
+        max-width: 540px;
+      }
       .stats { margin-top: 0; }
     }
     @media (max-width: 680px) {
@@ -179,8 +293,14 @@
       .actions { align-items: stretch; flex-direction: column; }
       .btn { width: 100%; }
       .trust-line { margin-top: 25px; }
-      .side-card { padding: 23px 21px; border-radius: 20px; }
-      .side-card h2 { font-size: 21px; }
+      .quote-card {
+        padding: 23px 20px;
+        border-radius: 20px;
+      }
+      
+      .quote-card h2 {
+        font-size: 21px;
+      }
       .stats { grid-template-columns: 1fr; padding: 10px 0 25px; }
       .stat, .stat:first-child { padding: 17px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
       .stat:last-child { border: 0; }
