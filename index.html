@@ -308,6 +308,97 @@
       .content-section { padding: 65px 22px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+
+    
+      /* VENTANA DE CONFIRMACIÓN */
+      .success-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(5, 16, 29, .72);
+        backdrop-filter: blur(6px);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      
+      .success-modal.active {
+        display: flex;
+      }
+      
+      .success-content {
+        background: #fff;
+        color: #102033;
+        width: 100%;
+        max-width: 420px;
+        padding: 35px 28px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 25px 80px rgba(0,0,0,.25);
+        animation: modalAppear .3s ease;
+      }
+      
+      .success-icon {
+        width: 68px;
+        height: 68px;
+        background: #e5f5eb;
+        color: #258b54;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 35px;
+        margin: 0 auto 20px;
+      }
+      
+      .success-content h2 {
+        font-size: 26px;
+        margin: 0 0 10px;
+      }
+      
+      .success-content p {
+        color: #667386;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0 0 22px;
+      }
+      
+      .success-thanks {
+        background: #f5f7fa;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 22px;
+      }
+      
+      .success-close {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 30px;
+        background: var(--accent);
+        color: white;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      
+      .success-close:hover {
+        background: var(--accent-hover);
+      }
+      
+      @keyframes modalAppear {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
   </style>
 </head>
 <body>
@@ -330,7 +421,10 @@
           <a href="#opiniones">Opiniones</a>
           <a href="#preguntas">Preguntas</a>
         </div>
-        <a class="nav-cta" href="#contacto">¡Solicita una cotización! <span class="arrow">↗</span></a>
+        <a class="nav-cta" href="#servicios">
+          Conoce nuestros servicios
+          <span class="arrow">↗</span>
+        </a>
       </nav>
     </div>
 
@@ -340,8 +434,10 @@
         <h1 id="main-title">Haz crecer tu negocio <em>con el respaldo de expertos en comercio exterior.</em></h1>
         <p class="intro">Te acompañamos en tus operaciones de importación y exportación con asesoría especializada, planificación y gestión profesional. Identificamos oportunidades, optimizamos procesos y te ayudamos a tomar mejores decisiones para hacer negocios internacionales</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#contacto">Solicita una cotización gratuita <span class="arrow">→</span></a>
-          <a class="btn btn-outline" href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener noreferrer">Agenda una asesoría <span class="arrow">↗</span></a>
+          <a class="btn btn-primary" href="#servicios">
+            Conoce nuestros servicios
+            <span class="arrow">→</span>
+          </a>
         </div>
         <div class="trust-line">
           <span class="trust-icon">✦</span>
@@ -352,7 +448,7 @@
       
       <aside class="quote-card" aria-label="Formulario de cotización">
       
-        <span class="quote-kicker">COTIZACIÓN GRATUITA</span>
+        <span class="quote-kicker">Propuesta Recomendada</span>
       
         <h2>Cuéntanos sobre tu proyecto</h2>
       
@@ -485,10 +581,22 @@
           body: datos
         });
 
-        mensaje.textContent =
-          "¡Gracias! Hemos recibido tu solicitud. Pronto nos pondremos en contacto contigo.";
-
+        document.getElementById("success-modal")
+          .classList.add("active");
+        
         formulario.reset();
+
+        const modal = document.getElementById("success-modal");
+
+          document.getElementById("success-close").addEventListener("click", function() {
+            modal.classList.remove("active");
+          });
+          
+          modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+              modal.classList.remove("active");
+            }
+          });
 
       } catch (error) {
         mensaje.textContent =
@@ -510,17 +618,33 @@
 
 
 
+  
+<div class="success-modal" id="success-modal">
+  <div class="success-content" role="dialog"
+       aria-modal="true" aria-labelledby="success-title">
 
+    <div class="success-icon">✓</div>
 
+    <h2 id="success-title">¡Felicitaciones!</h2>
 
+    <h3>Tu solicitud fue enviada</h3>
 
+    <p>
+      Hemos recibido tus datos correctamente.
+      Nuestro equipo revisará tu solicitud y se pondrá
+      en contacto contigo por WhatsApp a la brevedad.
+    </p>
 
+    <div class="success-thanks">
+      ¡Gracias por confiar en SURE TRADE!
+    </div>
 
+    <button class="success-close" id="success-close">
+      Entendido
+    </button>
 
-
-
-
-
+  </div>
+</div>
 
 
 
