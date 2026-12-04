@@ -458,45 +458,49 @@
 
 
 
-    const formulario = document.querySelector(".quote-form");
     
+  <script>
+    const formulario = document.querySelector(".quote-form");
+
     formulario.addEventListener("submit", async function(event) {
       event.preventDefault();
-    
+
       const boton = formulario.querySelector(".quote-submit");
       const mensaje = document.getElementById("quote-status");
-    
+
       const url = "https://script.google.com/macros/s/AKfycbwUE-oxi6O9onJhZQu5mGj9NenyxUpRnzO69sfgBb75FIi-0Il1MWeYFZiaTge9Bch4VQ/exec";
-    
+
       boton.disabled = true;
       boton.textContent = "Enviando solicitud...";
       mensaje.textContent = "Estamos procesando tus datos.";
-    
+
       const datos = new URLSearchParams(
         new FormData(formulario)
       );
-    
+
       try {
         await fetch(url, {
           method: "POST",
           mode: "no-cors",
           body: datos
         });
-    
+
         mensaje.textContent =
           "¡Gracias! Hemos recibido tu solicitud. Pronto nos pondremos en contacto contigo.";
-    
+
         formulario.reset();
-    
+
       } catch (error) {
         mensaje.textContent =
           "No se pudo enviar la solicitud. Inténtalo nuevamente.";
-    
+
       } finally {
         boton.disabled = false;
-        boton.textContent = "Solicitar cotización gratuita →";
+        boton.textContent = "Enviar mi solicitud →";
       }
     });
+  </script>
+
 
 
 
