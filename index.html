@@ -273,6 +273,40 @@
     .section-inner .eyebrow-light { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     .section-inner h2 { margin: 12px 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; }
     .section-inner p { max-width: 680px; margin: 0 auto; color: #667386; line-height: 1.75; }
+
+/* SECCION 2: NUESTROS SERVICIOS */
+.services-section{background:#f7f9fc;color:var(--ink);padding:92px 24px}
+.services-container{width:min(100%,var(--content));margin:0 auto}
+.services-heading{max-width:760px;margin:0 auto 44px;text-align:center}
+.services-eyebrow{display:inline-block;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.services-heading h2{color:var(--ink);font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:13px 0}
+.services-heading p{color:#667386;font-size:15px;line-height:1.75;margin:0}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.service-card{background:#fff;border:1px solid #e6ebf1;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(16,32,51,.045);transition:transform .25s ease,box-shadow .25s ease}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(16,32,51,.11)}
+.service-image{width:100%;height:190px;object-fit:cover;display:block;background:#dce4ed}
+.service-content{padding:23px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.service-number{color:#a96e23;font-size:10px;font-weight:800;letter-spacing:.12em;margin-bottom:11px}
+.service-content h3{color:var(--ink);font-size:19px;line-height:1.3;letter-spacing:-.025em;margin:0 0 11px}
+.service-content p{color:#697789;font-size:13px;line-height:1.7;margin:0 0 20px}
+.service-open{margin-top:auto;border:0;padding:0;background:transparent;color:#a96e23;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.service-open span{display:inline-block;transition:transform .2s ease}
+.service-open:hover span{transform:translateX(5px)}
+.service-modal{display:none;position:fixed;inset:0;z-index:9000;padding:22px;background:rgba(5,16,29,.76);backdrop-filter:blur(6px);align-items:center;justify-content:center}
+.service-modal.active{display:flex}
+.service-modal-content{position:relative;width:min(100%,680px);max-height:min(88vh,850px);overflow-y:auto;background:#fff;color:var(--ink);border-radius:20px;padding:34px;box-shadow:0 25px 80px rgba(0,0,0,.28);animation:modalAppear .25s ease}
+.service-modal-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border:0;border-radius:50%;background:#f0f3f7;color:#334155;font-size:24px;cursor:pointer}
+.service-modal-content .services-eyebrow{margin-right:42px}
+.service-modal-content h2{color:var(--ink);font-size:clamp(24px,4vw,32px);line-height:1.2;margin:12px 42px 22px 0}
+.service-modal-content h3{color:var(--ink);font-size:16px;margin:22px 0 10px}
+.service-modal-content p,.service-modal-content li{color:#617084;font-size:14px;line-height:1.7}
+.service-modal-content ul{padding-left:21px;margin:0}
+.service-modal-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:25px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:750}
+.service-modal-cta:hover{background:var(--accent-hover)}
+body.modal-open{overflow:hidden}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.services-section{padding:68px 20px}.services-heading{margin-bottom:30px}.services-grid{grid-template-columns:1fr;gap:17px}.service-image{height:205px}.service-content{padding:21px}.service-modal{padding:12px}.service-modal-content{padding:27px 22px;border-radius:17px}}
+
     .contact-strip { background: #101e30; color: white; padding: 54px 24px; text-align: center; }
     .contact-strip h2 { margin: 0 0 12px; font-size: clamp(25px, 3.5vw, 36px); }
     .contact-strip p { margin: 0 auto 22px; color: #c4ceda; max-width: 620px; line-height: 1.6; font-size: 14px; }
@@ -500,11 +534,12 @@
           <div class="quote-field">
             <label for="servicio">¿Qué servicio necesitas?</label>
             <select id="servicio" name="servicio" required>
-              <option value="Importaciones">Importaciones</option>
-              <option value="Exportaciones">Exportaciones</option>
-              <option value="Asesoría aduanera">Asesoría aduanera</option>
+              <option value="Importaciones: de China al Perú">Importaciones: de China al Perú</option>
+              <option value="Exportaciones: del Perú al mundo">Exportaciones: del Perú al mundo</option>
+              <option value="Consultoría en comercio exterior y aduanas">Consultoría en comercio exterior y aduanas</option>
+              <option value="Ponencias y capacitaciones">Ponencias y capacitaciones</option>
+              <option value="Proveedores y compradores internacionales">Proveedores y compradores internacionales</option>
               <option value="Gestión empresarial">Gestión empresarial</option>
-              <option value="Otro">Otro servicio</option>
             </select>
           </div>
       
@@ -549,9 +584,221 @@
     </div>
   </header>
 
-  <section class="content-section" id="servicios">
-    <div class="section-inner"><span class="eyebrow-light">Servicios</span><h2>Soluciones para conectar tu negocio con el mundo</h2><p>Asesoría en importaciones, exportaciones, gestión aduanera, planificación comercial y desarrollo empresarial.</p></div>
+  <section class="services-section" id="servicios">
+    <div class="services-container">
+      <div class="services-heading">
+        <span class="services-eyebrow">NUESTROS SERVICIOS</span>
+        <h2>Soluciones para impulsar tus negocios internacionales</h2>
+        <p>Te acompañamos con asesoría especializada, conexiones comerciales y gestión profesional para que tomes mejores decisiones en cada etapa de tu negocio.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <img class="service-image" src="img/servicios/importaciones-china-peru.jpg" alt="Operaciones de importación desde China al Perú" loading="lazy">
+          <div class="service-content">
+            <span class="service-number">IMPORTACIONES</span>
+            <h3>Importaciones: de China al Perú</h3>
+            <p>Encuentra proveedores, evalúa productos y recibe acompañamiento para planificar tu operación de importación.</p>
+            <button class="service-open" type="button" data-service="importaciones">Conocer el servicio <span>→</span></button>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-image" src="img/servicios/exportaciones-peru-mundo.jpg" alt="Productos peruanos con potencial exportador" loading="lazy">
+          <div class="service-content">
+            <span class="service-number">EXPORTACIONES</span>
+            <h3>Exportaciones: del Perú al mundo</h3>
+            <p>Identifica mercados, desarrolla tu oferta exportable y encuentra oportunidades para llegar a compradores internacionales.</p>
+            <button class="service-open" type="button" data-service="exportaciones">Conocer el servicio <span>→</span></button>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-image" src="img/servicios/consultoria-comercio-exterior.jpg" alt="Consultoría técnica en comercio exterior y aduanas" loading="lazy">
+          <div class="service-content">
+            <span class="service-number">CONSULTORÍA</span>
+            <h3>Consultoría en comercio exterior y aduanas</h3>
+            <p>Obtén orientación técnica para comprender tus costos, requisitos y riesgos en las operaciones de comercio exterior.</p>
+            <button class="service-open" type="button" data-service="consultoria">Conocer el servicio <span>→</span></button>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-image" src="img/servicios/ponencias-capacitaciones.jpg" alt="Ponencias y capacitaciones profesionales" loading="lazy">
+          <div class="service-content">
+            <span class="service-number">FORMACIÓN</span>
+            <h3>Ponencias y capacitaciones</h3>
+            <p>Fortalece los conocimientos de tu equipo mediante talleres, webinars y conferencias especializadas.</p>
+            <button class="service-open" type="button" data-service="capacitaciones">Conocer el servicio <span>→</span></button>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-image" src="img/servicios/proveedores-compradores.jpg" alt="Conexiones entre proveedores y compradores internacionales" loading="lazy">
+          <div class="service-content">
+            <span class="service-number">CONEXIONES COMERCIALES</span>
+            <h3>Proveedores y compradores internacionales</h3>
+            <p>Amplía tus contactos comerciales y conecta con potenciales proveedores o compradores en mercados internacionales.</p>
+            <button class="service-open" type="button" data-service="conexiones">Conocer el servicio <span>→</span></button>
+          </div>
+        </article>
+        <article class="service-card">
+          <img class="service-image" src="img/servicios/gestion-empresarial.jpg" alt="Gestión y desarrollo empresarial" loading="lazy">
+          <div class="service-content">
+            <span class="service-number">GESTIÓN EMPRESARIAL</span>
+            <h3>Gestión empresarial</h3>
+            <p>Recibe acompañamiento para formalizar, organizar y desarrollar tu empresa y sus productos.</p>
+            <button class="service-open" type="button" data-service="gestion">Conocer el servicio <span>→</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
+
+  <div class="service-modal" id="modal-importaciones" aria-hidden="true">
+    <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-importaciones">
+      <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
+      <span class="services-eyebrow">IMPORTACIONES</span>
+      <h2 id="title-importaciones">Importaciones: de China al Perú</h2>
+      <h3>¿Qué ofrecemos?</h3>
+      <ul>
+        <li>Búsqueda e identificación de proveedores en China.</li>
+        <li>Apoyo para encontrar productos según las necesidades del cliente.</li>
+        <li>Negociación de precios y condiciones comerciales mediante nuestra socia Clara G., especializada en el mercado chino.</li>
+        <li>Coordinación de logística internacional.</li>
+        <li>Acompañamiento en los trámites aduaneros mediante operadores aliados.</li>
+      </ul>
+      <h3>Beneficios para ti</h3>
+      <ul>
+        <li>Accede a contactos y proveedores en el mercado chino.</li>
+        <li>Recibe apoyo para negociar mejores condiciones comerciales.</li>
+        <li>Evita realizar por tu cuenta todas las coordinaciones de importación.</li>
+        <li>Cuenta con acompañamiento durante la planificación de tu operación.</li>
+        <li>Puede optimizar costos y reducir riesgos asociados a la importación.</li>
+      </ul>
+      <a class="service-modal-cta" href="#inicio">Solicitar información →</a>
+    </div>
+  </div>
+
+  <div class="service-modal" id="modal-exportaciones" aria-hidden="true">
+    <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-exportaciones">
+      <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
+      <span class="services-eyebrow">EXPORTACIONES</span>
+      <h2 id="title-exportaciones">Exportaciones: del Perú al mundo</h2>
+      <h3>¿Qué ofrecemos?</h3>
+      <ul>
+        <li>Evaluación de productos con potencial exportador.</li>
+        <li>Desarrollo de oferta exportable.</li>
+        <li>Búsqueda de mercados internacionales.</li>
+        <li>Identificación de potenciales compradores.</li>
+        <li>Orientación documentaria, logística y aduanera.</li>
+      </ul>
+      <h3>Beneficios para ti</h3>
+      <ul>
+        <li>Identifica oportunidades para vender en otros países.</li>
+        <li>Recibe orientación para desarrollar tu proyecto exportador.</li>
+        <li>Puede encontrar potenciales compradores internacionales.</li>
+        <li>Conoce los requisitos necesarios para exportar.</li>
+        <li>Cuenta con acompañamiento para organizar su operación.</li>
+      </ul>
+      <a class="service-modal-cta" href="#inicio">Solicitar información →</a>
+    </div>
+  </div>
+
+  <div class="service-modal" id="modal-consultoria" aria-hidden="true">
+    <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-consultoria">
+      <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
+      <span class="services-eyebrow">CONSULTORÍA</span>
+      <h2 id="title-consultoria">Consultoría en comercio exterior y aduanas</h2>
+      <h3>¿Qué ofrecemos?</h3>
+      <ul>
+        <li>Clasificación arancelaria.</li>
+        <li>Valoración aduanera.</li>
+        <li>Evaluación de tributos.</li>
+        <li>Orientación sobre procedimientos aduaneros.</li>
+        <li>Identificación de permisos y restricciones.</li>
+        <li>Gestión y prevención de riesgos aduaneros.</li>
+      </ul>
+      <h3>Beneficios para ti</h3>
+      <ul>
+        <li>Comprende los costos de su operación.</li>
+        <li>Reduce errores en la clasificación de mercancías.</li>
+        <li>Identifica posibles contingencias aduaneras.</li>
+        <li>Recibe orientación técnica para tomar mejores decisiones.</li>
+        <li>Previene gastos innecesarios y problemas durante sus operaciones.</li>
+      </ul>
+      <a class="service-modal-cta" href="#inicio">Solicitar información →</a>
+    </div>
+  </div>
+
+  <div class="service-modal" id="modal-capacitaciones" aria-hidden="true">
+    <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-capacitaciones">
+      <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
+      <span class="services-eyebrow">FORMACIÓN</span>
+      <h2 id="title-capacitaciones">Ponencias y capacitaciones</h2>
+      <h3>¿Qué ofrecemos?</h3>
+      <ul>
+        <li>Ponencias especializadas.</li>
+        <li>Talleres y capacitaciones.</li>
+        <li>Webinars.</li>
+        <li>Conferencias sobre comercio exterior y aduanas.</li>
+        <li>Inteligencia artificial aplicada al comercio exterior.</li>
+      </ul>
+      <h3>Beneficios para ti</h3>
+      <ul>
+        <li>Fortalece los conocimientos de sus colaboradores.</li>
+        <li>Actualiza a sus equipos en temas de comercio exterior.</li>
+        <li>Mejora la comprensión de procedimientos y operaciones.</li>
+        <li>Accede a conocimientos especializados del sector.</li>
+      </ul>
+      <a class="service-modal-cta" href="#inicio">Solicitar información →</a>
+    </div>
+  </div>
+
+  <div class="service-modal" id="modal-conexiones" aria-hidden="true">
+    <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-conexiones">
+      <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
+      <span class="services-eyebrow">CONEXIONES COMERCIALES</span>
+      <h2 id="title-conexiones">Proveedores y compradores internacionales</h2>
+      <h3>¿Qué ofrecemos?</h3>
+      <ul>
+        <li>Identificación de potenciales proveedores internacionales.</li>
+        <li>Búsqueda de compradores para productos peruanos.</li>
+        <li>Evaluación preliminar de contactos comerciales.</li>
+        <li>Conexión entre empresas y oportunidades internacionales.</li>
+      </ul>
+      <h3>Beneficios para ti</h3>
+      <ul>
+        <li>Amplía sus posibilidades de encontrar proveedores.</li>
+        <li>Identifica potenciales compradores extranjeros.</li>
+        <li>Ahorra tiempo en la búsqueda de contactos comerciales.</li>
+        <li>Accede a nuevas oportunidades de negocio en mercados internacionales.</li>
+      </ul>
+      <a class="service-modal-cta" href="#inicio">Solicitar información →</a>
+    </div>
+  </div>
+
+  <div class="service-modal" id="modal-gestion" aria-hidden="true">
+    <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-gestion">
+      <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
+      <span class="services-eyebrow">GESTIÓN EMPRESARIAL</span>
+      <h2 id="title-gestion">Gestión empresarial</h2>
+      <h3>¿Qué ofrecemos?</h3>
+      <ul>
+        <li>Constitución y formalización de empresas.</li>
+        <li>Gestión de registro de marcas.</li>
+        <li>Elaboración y gestión de fichas técnicas.</li>
+        <li>Orientación sobre permisos sectoriales.</li>
+        <li>Acompañamiento en procesos empresariales.</li>
+      </ul>
+      <h3>Beneficios para ti</h3>
+      <ul>
+        <li>Recibe orientación para formalizar tu negocio.</li>
+        <li>Puede proteger y registrar su marca.</li>
+        <li>Organiza la información técnica de sus productos.</li>
+        <li>Identifica los permisos necesarios para desarrollar su actividad.</li>
+        <li>Cuenta con acompañamiento para desarrollar su empresa.</li>
+      </ul>
+      <a class="service-modal-cta" href="#inicio">Solicitar información →</a>
+    </div>
+  </div>
+
+
   <section class="content-section" id="como-funciona" style="background:#eef2f7">
     <div class="section-inner"><span class="eyebrow-light">Cómo funciona</span><h2>Te acompañamos en cada etapa</h2><p>Analizamos tus objetivos, identificamos oportunidades y trazamos contigo el camino para desarrollar tu operación comercial.</p></div>
   </section>
@@ -575,6 +822,40 @@
     document.querySelectorAll('.nav-links a').forEach(link => {
       link.addEventListener('click', () => { document.getElementById('menu-toggle').checked = false; });
     });
+
+    // Apertura y cierre de las ventanas de detalle de servicios.
+    document.querySelectorAll(".service-open").forEach(button => {
+      button.addEventListener("click", () => {
+        const modal = document.getElementById("modal-" + button.dataset.service);
+        if (!modal) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      });
+    });
+
+    function closeServiceModal(modal) {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+      if (!document.querySelector(".service-modal.active")) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    document.querySelectorAll(".service-modal").forEach(modal => {
+      modal.querySelector(".service-modal-close").addEventListener("click", () => closeServiceModal(modal));
+      modal.addEventListener("click", event => {
+        if (event.target === modal) closeServiceModal(modal);
+      });
+      modal.querySelector(".service-modal-cta").addEventListener("click", () => closeServiceModal(modal));
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".service-modal.active").forEach(closeServiceModal);
+      }
+    });
+
   </script>
 
 
