@@ -382,6 +382,87 @@ body.modal-open{overflow:hidden}
       .process-card p{grid-column:2}
       .process-cta{width:100%}
     }
+
+
+    /* VENTANA DE CONFIRMACIÓN */
+    .success-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 16, 29, .72);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .success-modal.active {
+      display: flex;
+    }
+    
+    .success-content {
+      background: #fff;
+      color: #102033;
+      width: 100%;
+      max-width: 420px;
+      padding: 35px 28px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(0,0,0,.25);
+    }
+    
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      background: #e5f5eb;
+      color: #258b54;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 35px;
+      margin: 0 auto 20px;
+    }
+    
+    .success-content h2 {
+      font-size: 26px;
+      margin: 0 0 10px;
+    }
+    
+    .success-content p {
+      color: #667386;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 22px;
+    }
+    
+    .success-thanks {
+      background: #f5f7fa;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 22px;
+    }
+    
+    .success-close {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      background: var(--accent);
+      color: white;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    
+    .success-close:hover {
+      background: var(--accent-hover);
+    }
+
+
+
+
     
   </style>
 </head>
@@ -799,6 +880,33 @@ body.modal-open{overflow:hidden}
     <a class="btn btn-primary" href="https://zcal.co/pedromaceda/30min" target="_blank" rel="noopener noreferrer">Agenda una asesoría gratuita <span class="arrow">↗</span></a>
   </section>
   <footer>© 2026 · Comercio Exterior. Todos los derechos reservados.</footer>
+
+      <!-- VENTANA DE CONFIRMACIÓN -->
+    <div class="success-modal" id="success-modal">
+      <div class="success-content">
+    
+        <div class="success-icon">✓</div>
+    
+        <h2>¡Felicitaciones!</h2>
+    
+        <h3>Tu solicitud fue enviada</h3>
+    
+        <p>
+          Hemos recibido tus datos correctamente.
+          Nuestro equipo revisará tu solicitud y se pondrá
+          en contacto contigo por WhatsApp a la brevedad.
+        </p>
+    
+        <div class="success-thanks">
+          ¡Gracias por confiar en SURE TRADE!
+        </div>
+    
+        <button class="success-close" id="success-close" type="button">
+          Entendido
+        </button>
+    
+      </div>
+    </div>
   <script>
     // Cierra el menú móvil al seleccionar una sección.
     document.querySelectorAll('.nav-links a').forEach(link => {
@@ -871,6 +979,9 @@ body.modal-open{overflow:hidden}
         });
         formulario.reset();
 
+        // Mostrar ventana de felicitaciones
+        document.getElementById("success-modal").classList.add("active");
+
       } catch (error) {
         mensaje.textContent =
           "No se pudo enviar la solicitud. Inténtalo nuevamente.";
@@ -878,6 +989,20 @@ body.modal-open{overflow:hidden}
       } finally {
         boton.disabled = false;
         boton.textContent = "Enviar mi solicitud →";
+      }
+    });
+
+    // Cerrar ventana de felicitaciones
+    const modal = document.getElementById("success-modal");
+    
+    document.getElementById("success-close").addEventListener("click", function() {
+      modal.classList.remove("active");
+    });
+    
+    // Cerrar al hacer clic fuera de la ventana
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) {
+        modal.classList.remove("active");
       }
     });
   </script>
