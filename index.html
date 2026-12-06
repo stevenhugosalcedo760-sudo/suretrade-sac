@@ -461,6 +461,216 @@ body.modal-open{overflow:hidden}
     }
 
 
+    
+    /* SECCION 4: NOSOTROS */
+    
+    .about-section {
+      background: #ffffff;
+      color: var(--ink);
+      padding: 100px 24px;
+    }
+    
+    .about-container {
+      width: min(100%, var(--content));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 75px;
+    }
+    
+    /* CONTENIDO */
+    
+    .about-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      margin-bottom: 17px;
+    }
+    
+    .about-content h2 {
+      color: var(--ink);
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      margin: 0 0 23px;
+    }
+    
+    .about-content h2 span {
+      color: #b77a30;
+    }
+    
+    .about-description {
+      color: #667386;
+      font-size: 14px;
+      line-height: 1.85;
+      margin: 0 0 15px;
+    }
+    
+    /* DIFERENCIADORES */
+    
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 23px 20px;
+      margin-top: 32px;
+    }
+    
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    
+    .about-feature-icon {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: rgba(217,154,69,.16);
+      color: #a96e23;
+      font-weight: 850;
+    }
+    
+    .about-feature h3 {
+      color: var(--ink);
+      font-size: 13px;
+      margin: 2px 0 6px;
+    }
+    
+    .about-feature p {
+      color: #758091;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    /* PERFIL DEL DIRECTOR */
+    
+    .about-profile {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 35px;
+    }
+    
+    .about-profile-image {
+      width: 100%;
+      height: 490px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #e9edf2;
+    }
+    
+    .about-profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    
+    .about-profile-info {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 65px;
+      padding: 20px 22px;
+      background: rgba(16,32,51,.94);
+      color: #fff;
+      border-radius: 13px;
+    }
+    
+    .about-profile-info span {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    
+    .about-profile-info h3 {
+      font-size: 22px;
+      margin: 8px 0 4px;
+    }
+    
+    .about-profile-info p {
+      color: #cbd4df;
+      font-size: 12px;
+      margin: 0;
+    }
+    
+    .about-experience {
+      position: absolute;
+      right: -22px;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 225px;
+      padding: 19px 22px;
+      background: var(--accent);
+      color: white;
+      border-radius: 13px;
+      box-shadow: 0 12px 30px rgba(16,32,51,.15);
+    }
+    
+    .about-experience strong {
+      font-size: 25px;
+      line-height: 1;
+    }
+    
+    .about-experience span {
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    
+    /* RESPONSIVE */
+    
+    @media(max-width: 900px) {
+      .about-container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+    
+      .about-content {
+        max-width: 720px;
+      }
+    
+      .about-profile {
+        max-width: 520px;
+      }
+    }
+    
+    @media(max-width: 600px) {
+      .about-section {
+        padding: 68px 20px;
+      }
+    
+      .about-features {
+        grid-template-columns: 1fr;
+        gap: 19px;
+      }
+    
+      .about-profile-image {
+        height: 410px;
+      }
+    
+      .about-profile-info {
+        left: 12px;
+        right: 12px;
+        bottom: 60px;
+      }
+    
+      .about-experience {
+        right: -5px;
+        max-width: 190px;
+      }
+    }
 
 
     
@@ -865,9 +1075,104 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
   </section>
-  <section class="content-section" id="nosotros">
-    <div class="section-inner"><span class="eyebrow-light">Nosotros</span><h2>Experiencia y conocimiento a tu servicio</h2><p>Un acompañamiento profesional que integra visión estratégica y conocimiento especializado en comercio exterior.</p></div>
+  
+  <section class="about-section" id="nosotros">
+    <div class="about-container">
+  
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="about-content">
+  
+        <span class="about-eyebrow">SOBRE SURE TRADE</span>
+  
+        <h2>
+          Experiencia y conocimiento que impulsan
+          <span>tus negocios internacionales.</span>
+        </h2>
+  
+        <p class="about-description">
+          SURE TRADE nace con el propósito de acompañar a empresas
+          y emprendedores en sus operaciones de comercio exterior
+          y desarrollo empresarial.
+        </p>
+  
+        <p class="about-description">
+          Integramos conocimiento técnico, visión estratégica y
+          conexiones comerciales para brindar orientación especializada
+          en importaciones, exportaciones, gestión aduanera y negocios
+          internacionales.
+        </p>
+  
+        <p class="about-description">
+          Nuestro compromiso es ayudarte a identificar oportunidades,
+          anticipar riesgos y tomar decisiones mejor informadas
+          para hacer crecer tu negocio.
+        </p>
+  
+        <!-- DIFERENCIADORES -->
+        <div class="about-features">
+  
+          <div class="about-feature">
+            <span class="about-feature-icon">✓</span>
+            <div>
+              <h3>Experiencia especializada</h3>
+              <p>Conocimiento en comercio exterior y aduanas.</p>
+            </div>
+          </div>
+  
+          <div class="about-feature">
+            <span class="about-feature-icon">✓</span>
+            <div>
+              <h3>Visión estratégica</h3>
+              <p>Soluciones adaptadas a las necesidades de cada negocio.</p>
+            </div>
+          </div>
+  
+          <div class="about-feature">
+            <span class="about-feature-icon">✓</span>
+            <div>
+              <h3>Conexiones internacionales</h3>
+              <p>Vínculos comerciales y oportunidades en otros mercados.</p>
+            </div>
+          </div>
+  
+          <div class="about-feature">
+            <span class="about-feature-icon">✓</span>
+            <div>
+              <h3>Acompañamiento profesional</h3>
+              <p>Orientación durante las etapas de cada proyecto.</p>
+            </div>
+          </div>
+  
+        </div>
+      </div>
+  
+      <!-- COLUMNA DERECHA -->
+      <div class="about-profile">
+  
+        <div class="about-profile-image">
+          <img
+            src="img/pedro-maceda.jpg"
+            alt="Pedro Maceda, Director Ejecutivo de SURE TRADE"
+            loading="lazy"
+          >
+        </div>
+  
+        <div class="about-profile-info">
+          <span>DIRECTOR EJECUTIVO</span>
+          <h3>Pedro Maceda</h3>
+          <p>SURE TRADE · Gestión Empresarial</p>
+        </div>
+  
+        <div class="about-experience">
+          <strong>+20 años</strong>
+          <span>de trayectoria profesional en comercio exterior y aduanas</span>
+        </div>
+  
+      </div>
+  
+    </div>
   </section>
+
   <section class="content-section" id="opiniones" style="background:#eef2f7">
     <div class="section-inner"><span class="eyebrow-light">Opiniones</span><h2>Relaciones construidas con confianza</h2><p>Próximamente compartiremos experiencias de clientes y proyectos acompañados.</p></div>
   </section>
