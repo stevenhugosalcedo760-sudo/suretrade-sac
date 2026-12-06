@@ -671,7 +671,187 @@ body.modal-open{overflow:hidden}
         max-width: 190px;
       }
     }
+    /* SECCION 5: OPINIONES DE CLIENTES */
 
+    .testimonials-section {
+      padding: 95px 24px;
+      background: #f5f7fa;
+      color: var(--ink);
+    }
+    
+    .testimonials-container {
+      width: min(100%, var(--content));
+      margin: 0 auto;
+    }
+    
+    .testimonials-header {
+      max-width: 720px;
+      margin: 0 auto 50px;
+      text-align: center;
+    }
+    
+    .testimonials-tag {
+      display: inline-block;
+      color: var(--accent-hover);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+    
+    .testimonials-header h2 {
+      color: var(--ink);
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      margin: 14px 0;
+    }
+    
+    .testimonials-header h2 span {
+      color: var(--accent-hover);
+    }
+    
+    .testimonials-header p {
+      color: #667386;
+      font-size: 15px;
+      line-height: 1.75;
+      margin: 0;
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    
+    .testimonial-card {
+      background: #fff;
+      padding: 30px;
+      border: 1px solid #e5eaf0;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+      box-shadow: 0 8px 24px rgba(16,32,51,.045);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(16,32,51,.10);
+    }
+    
+    .testimonial-quote {
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 65px;
+      line-height: .8;
+      height: 48px;
+    }
+    
+    .testimonial-text {
+      color: #596779;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 15px 0 28px;
+      flex: 1;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-top: 18px;
+      border-top: 1px solid #e9edf2;
+    }
+    
+    .testimonial-avatar {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    
+    .testimonial-author h3 {
+      color: var(--ink);
+      font-size: 13px;
+      margin: 0 0 5px;
+    }
+    
+    .testimonial-author span {
+      color: #8793a1;
+      font-size: 12px;
+    }
+    
+    .testimonials-footer {
+      text-align: center;
+      margin-top: 48px;
+    }
+    
+    .testimonials-footer p {
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    
+    .testimonials-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 750;
+      transition: background .2s ease;
+    }
+    
+    .testimonials-button:hover {
+      background: var(--accent-hover);
+    }
+    
+    @media(max-width: 900px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    
+    @media(max-width: 600px) {
+      .testimonials-section {
+        padding: 68px 20px;
+      }
+    
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    
+      .testimonial-card {
+        padding: 25px;
+      }
+    
+      .testimonials-footer {
+        margin-top: 35px;
+      }
+    
+      .testimonials-button {
+        width: 100%;
+      }
+    }
+
+
+
+
+
+    
 
     
   </style>
@@ -1076,105 +1256,171 @@ body.modal-open{overflow:hidden}
     </div>
   </section>
   
-  <section class="about-section" id="nosotros">
-    <div class="about-container">
-  
-      <!-- COLUMNA IZQUIERDA -->
-      <div class="about-content">
-  
-        <span class="about-eyebrow">SOBRE SURE TRADE</span>
-  
-        <h2>
-          Experiencia y conocimiento que impulsan
-          <span>tus negocios internacionales.</span>
-        </h2>
-  
-        <p class="about-description">
-          SURE TRADE nace con el propósito de acompañar a empresas
-          y emprendedores en sus operaciones de comercio exterior
-          y desarrollo empresarial.
-        </p>
-  
-        <p class="about-description">
-          Integramos conocimiento técnico, visión estratégica y
-          conexiones comerciales para brindar orientación especializada
-          en importaciones, exportaciones, gestión aduanera y negocios
-          internacionales.
-        </p>
-  
-        <p class="about-description">
-          Nuestro compromiso es ayudarte a identificar oportunidades,
-          anticipar riesgos y tomar decisiones mejor informadas
-          para hacer crecer tu negocio.
-        </p>
-  
-        <!-- DIFERENCIADORES -->
-        <div class="about-features">
-  
-          <div class="about-feature">
-            <span class="about-feature-icon">✓</span>
-            <div>
-              <h3>Experiencia especializada</h3>
-              <p>Conocimiento en comercio exterior y aduanas.</p>
+    <section class="about-section" id="nosotros">
+      <div class="about-container">
+    
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="about-content">
+    
+          <span class="about-eyebrow">SOBRE SURE TRADE</span>
+    
+          <h2>
+            Experiencia y conocimiento que impulsan
+            <span>tus negocios internacionales.</span>
+          </h2>
+    
+          <p class="about-description">
+            SURE TRADE nace con el propósito de acompañar a empresas
+            y emprendedores en sus operaciones de comercio exterior
+            y desarrollo empresarial.
+          </p>
+    
+          <p class="about-description">
+            Integramos conocimiento técnico, visión estratégica y
+            conexiones comerciales para brindar orientación especializada
+            en importaciones, exportaciones, gestión aduanera y negocios
+            internacionales.
+          </p>
+    
+          <p class="about-description">
+            Nuestro compromiso es ayudarte a identificar oportunidades,
+            anticipar riesgos y tomar decisiones mejor informadas
+            para hacer crecer tu negocio.
+          </p>
+    
+          <!-- DIFERENCIADORES -->
+          <div class="about-features">
+    
+            <div class="about-feature">
+              <span class="about-feature-icon">✓</span>
+              <div>
+                <h3>Experiencia especializada</h3>
+                <p>Conocimiento en comercio exterior y aduanas.</p>
+              </div>
             </div>
-          </div>
-  
-          <div class="about-feature">
-            <span class="about-feature-icon">✓</span>
-            <div>
-              <h3>Visión estratégica</h3>
-              <p>Soluciones adaptadas a las necesidades de cada negocio.</p>
+    
+            <div class="about-feature">
+              <span class="about-feature-icon">✓</span>
+              <div>
+                <h3>Visión estratégica</h3>
+                <p>Soluciones adaptadas a las necesidades de cada negocio.</p>
+              </div>
             </div>
-          </div>
-  
-          <div class="about-feature">
-            <span class="about-feature-icon">✓</span>
-            <div>
-              <h3>Conexiones internacionales</h3>
-              <p>Vínculos comerciales y oportunidades en otros mercados.</p>
+    
+            <div class="about-feature">
+              <span class="about-feature-icon">✓</span>
+              <div>
+                <h3>Conexiones internacionales</h3>
+                <p>Vínculos comerciales y oportunidades en otros mercados.</p>
+              </div>
             </div>
-          </div>
-  
-          <div class="about-feature">
-            <span class="about-feature-icon">✓</span>
-            <div>
-              <h3>Acompañamiento profesional</h3>
-              <p>Orientación durante las etapas de cada proyecto.</p>
+    
+            <div class="about-feature">
+              <span class="about-feature-icon">✓</span>
+              <div>
+                <h3>Acompañamiento profesional</h3>
+                <p>Orientación durante las etapas de cada proyecto.</p>
+              </div>
             </div>
+    
           </div>
-  
         </div>
+    
+        <!-- COLUMNA DERECHA -->
+        <div class="about-profile">
+    
+          <div class="about-profile-image">
+            <img
+              src="img/pedro-maceda.jpg"
+              alt="Pedro Maceda, Director Ejecutivo de SURE TRADE"
+              loading="lazy"
+            >
+          </div>
+    
+          <div class="about-profile-info">
+            <span>DIRECTOR EJECUTIVO</span>
+            <h3>Pedro Maceda</h3>
+            <p>SURE TRADE · Gestión Empresarial</p>
+          </div>
+    
+          <div class="about-experience">
+            <strong>+20 años</strong>
+            <span>de trayectoria profesional en comercio exterior y aduanas</span>
+          </div>
+    
+        </div>
+    
+      </div>
+    </section>
+  
+    <section class="testimonials-section" id="opiniones">
+    <div class="testimonials-container">
+  
+      <div class="testimonials-header">
+        <span class="testimonials-tag">EXPERIENCIAS REALES</span>
+  
+        <h2>La confianza se construye con <span>resultados.</span></h2>
+  
+        <p>
+          Conoce las experiencias de quienes han confiado en SURE TRADE
+          para impulsar sus proyectos y negocios.
+        </p>
       </div>
   
-      <!-- COLUMNA DERECHA -->
-      <div class="about-profile">
+      <div class="testimonials-grid">
   
-        <div class="about-profile-image">
-          <img
-            src="img/pedro-maceda.jpg"
-            alt="Pedro Maceda, Director Ejecutivo de SURE TRADE"
-            loading="lazy"
-          >
-        </div>
+        <article class="testimonial-card">
+          <div class="testimonial-quote">“</div>
+          <p class="testimonial-text">
+            [Coloca aquí el testimonio real de tu primer cliente.]
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">01</div>
+            <div>
+              <h3>[Nombre del cliente]</h3>
+              <span>[Empresa o cargo]</span>
+            </div>
+          </div>
+        </article>
   
-        <div class="about-profile-info">
-          <span>DIRECTOR EJECUTIVO</span>
-          <h3>Pedro Maceda</h3>
-          <p>SURE TRADE · Gestión Empresarial</p>
-        </div>
+        <article class="testimonial-card">
+          <div class="testimonial-quote">“</div>
+          <p class="testimonial-text">
+            [Coloca aquí el testimonio real de tu segundo cliente.]
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">02</div>
+            <div>
+              <h3>[Nombre del cliente]</h3>
+              <span>[Empresa o cargo]</span>
+            </div>
+          </div>
+        </article>
   
-        <div class="about-experience">
-          <strong>+20 años</strong>
-          <span>de trayectoria profesional en comercio exterior y aduanas</span>
-        </div>
+        <article class="testimonial-card">
+          <div class="testimonial-quote">“</div>
+          <p class="testimonial-text">
+            [Coloca aquí el testimonio real de tu tercer cliente.]
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">03</div>
+            <div>
+              <h3>[Nombre del cliente]</h3>
+              <span>[Empresa o cargo]</span>
+            </div>
+          </div>
+        </article>
   
+      </div>
+  
+      <div class="testimonials-footer">
+        <p>¿Tienes un proyecto en mente?</p>
+        <a href="#inicio" class="testimonials-button">
+          Conversemos sobre tu proyecto →
+        </a>
       </div>
   
     </div>
-  </section>
-
-  <section class="content-section" id="opiniones" style="background:#eef2f7">
-    <div class="section-inner"><span class="eyebrow-light">Opiniones</span><h2>Relaciones construidas con confianza</h2><p>Próximamente compartiremos experiencias de clientes y proyectos acompañados.</p></div>
   </section>
   <section class="content-section" id="preguntas">
     <div class="section-inner"><span class="eyebrow-light">Preguntas frecuentes</span><h2>¿Tienes una operación en mente?</h2><p>Conversemos sobre tus objetivos y las necesidades de tu negocio. Te ayudaremos a identificar los siguientes pasos.</p></div>
