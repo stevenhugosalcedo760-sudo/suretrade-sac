@@ -1112,7 +1112,7 @@ body.modal-open{overflow:hidden}
           <div class="quote-field">
             <label for="servicio">¿Qué servicio necesitas?</label>
             <select id="servicio" name="servicio" required>
-              <option value="Importaciones: de China al Perú">Importaciones: de China al Perú</option>
+              <option value="Importaciones">Importaciones</option>
               <option value="Exportaciones: del Perú al mundo">Exportaciones: del Perú al mundo</option>
               <option value="Consultoría en comercio exterior y aduanas">Consultoría en comercio exterior y aduanas</option>
               <option value="Ponencias y capacitaciones">Ponencias y capacitaciones</option>
@@ -1170,15 +1170,36 @@ body.modal-open{overflow:hidden}
         <p>Te acompañamos con asesoría especializada, conexiones comerciales y gestión profesional para que tomes mejores decisiones en cada etapa de tu negocio.</p>
       </div>
       <div class="services-grid">
-        <article class="service-card">
-          <img class="service-image" src="img/servicios/importaciones-china-peru.jpg" alt="Operaciones de importación desde China al Perú" loading="lazy">
-          <div class="service-content">
-            <span class="service-number">IMPORTACIONES</span>
-            <h3>Importaciones: de China al Perú</h3>
-            <p>Encuentra proveedores, evalúa productos y recibe acompañamiento para planificar tu operación de importación.</p>
-            <button class="service-open" type="button" data-service="importaciones">Conocer el servicio <span>→</span></button>
-          </div>
-        </article>
+        
+      <article class="service-card">
+        <img
+          class="service-image"
+          src="img/servicios/importaciones-china-peru.jpg"
+          alt="Importaciones y comercio internacional"
+          loading="lazy"
+        >
+      
+        <div class="service-content">
+          <span class="service-number">IMPORTACIONES</span>
+      
+          <h3>Importaciones</h3>
+      
+          <p>
+            Conectamos tu negocio con proveedores internacionales.
+            Te acompañamos en la búsqueda de productos, negociación
+            y planificación de tus operaciones de importación.
+          </p>
+      
+          <button
+            class="service-open"
+            type="button"
+            data-service="importaciones"
+          >
+            Conocer el servicio <span>→</span>
+          </button>
+        </div>
+      </article>
+
         <article class="service-card">
           <img class="service-image" src="img/servicios/exportaciones-peru-mundo.jpg" alt="Productos peruanos con potencial exportador" loading="lazy">
           <div class="service-content">
@@ -1228,30 +1249,69 @@ body.modal-open{overflow:hidden}
     </div>
   </section>
 
-  <div class="service-modal" id="modal-importaciones" aria-hidden="true">
-    <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-importaciones">
-      <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
-      <span class="services-eyebrow">IMPORTACIONES</span>
-      <h2 id="title-importaciones">Importaciones: de China al Perú</h2>
-      <h3>¿Qué ofrecemos?</h3>
-      <ul>
-        <li>Búsqueda e identificación de proveedores en China.</li>
-        <li>Apoyo para encontrar productos según las necesidades del cliente.</li>
-        <li>Negociación de precios y condiciones comerciales mediante nuestra socia Clara G., especializada en el mercado chino.</li>
-        <li>Coordinación de logística internacional.</li>
-        <li>Acompañamiento en los trámites aduaneros mediante operadores aliados.</li>
-      </ul>
-      <h3>Beneficios para ti</h3>
-      <ul>
-        <li>Accede a contactos y proveedores en el mercado chino.</li>
-        <li>Recibe apoyo para negociar mejores condiciones comerciales.</li>
-        <li>Evita realizar por tu cuenta todas las coordinaciones de importación.</li>
-        <li>Cuenta con acompañamiento durante la planificación de tu operación.</li>
-        <li>Puede optimizar costos y reducir riesgos asociados a la importación.</li>
-      </ul>
-      <a class="service-modal-cta" href="#inicio">Solicitar información →</a>
+  
+    <div class="service-modal" id="modal-importaciones" aria-hidden="true">
+      <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-importaciones">
+    
+        <button class="service-modal-close" type="button" aria-label="Cerrar">×</button>
+    
+        <span class="services-eyebrow">IMPORTACIONES</span>
+    
+        <h2 id="title-importaciones">
+          Importa desde distintos mercados con el respaldo de conexiones internacionales
+        </h2>
+    
+        <p>
+          Te ayudamos a encontrar oportunidades de compra en el exterior,
+          conectarte con proveedores y coordinar tu operación de importación.
+          Contamos con conexiones comerciales en mercados como China,
+          Estados Unidos y Chile.
+        </p>
+    
+        <h3>Conexión estratégica con China</h3>
+    
+        <p>
+          Uno de nuestros principales diferenciales es nuestra colaboración
+          con Clara G., socia especializada en el mercado chino, quien nos
+          apoya directamente en la búsqueda de proveedores y negociación
+          de condiciones comerciales en China.
+        </p>
+    
+        <p>
+          Gracias a esta conexión, podemos ayudarte a identificar productos,
+          contactar fabricantes y proveedores, comparar alternativas y
+          negociar mejores condiciones para tu operación.
+        </p>
+    
+        <h3>¿Qué ofrecemos?</h3>
+    
+        <ul>
+          <li>Búsqueda e identificación de proveedores internacionales.</li>
+          <li>Contacto con fabricantes y proveedores en China.</li>
+          <li>Apoyo en la búsqueda de productos según tus necesidades.</li>
+          <li>Negociación de precios y condiciones comerciales mediante nuestra socia especializada en China.</li>
+          <li>Orientación para evaluar proveedores y alternativas de compra.</li>
+          <li>Coordinación de transporte y logística internacional.</li>
+          <li>Asesoría en costos, tributos y procedimientos aduaneros mediante operadores especializados.</li>
+        </ul>
+    
+        <h3>Beneficios para tu negocio</h3>
+    
+        <ul>
+          <li>Accede a conexiones comerciales en distintos mercados internacionales.</li>
+          <li>Cuenta con apoyo especializado para buscar y negociar con proveedores chinos.</li>
+          <li>Compara alternativas antes de tomar una decisión de compra.</li>
+          <li>Planifica tu inversión considerando los costos de importación.</li>
+          <li>Recibe acompañamiento durante las distintas etapas de tu operación.</li>
+        </ul>
+    
+        <a class="service-modal-cta" href="#inicio">
+          Solicitar información →
+        </a>
+    
+      </div>
     </div>
-  </div>
+
 
   <div class="service-modal" id="modal-exportaciones" aria-hidden="true">
     <div class="service-modal-content" role="dialog" aria-modal="true" aria-labelledby="title-exportaciones">
