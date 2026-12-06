@@ -850,8 +850,177 @@ body.modal-open{overflow:hidden}
 
 
 
-
     
+    /* =================================
+       PREGUNTAS FRECUENTES - SURE TRADE
+    ================================= */
+    
+    .faq-section {
+      background: #f5f7fa;
+      padding: 90px 24px;
+      color: var(--ink);
+    }
+    
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .faq-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+    
+    .faq-eyebrow {
+      display: inline-block;
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+    
+    .faq-header h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    
+    .faq-header p {
+      color: #667386;
+      font-size: 16px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid #e3e8ef;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    
+    .faq-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 5px 18px rgba(16, 32, 51, 0.05);
+    }
+    
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    
+    .faq-item summary::after {
+      content: "+";
+      color: var(--accent-hover);
+      font-size: 25px;
+      font-weight: 400;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+    
+    .faq-answer {
+      padding: 0 24px 22px;
+      animation: faqFade 0.25s ease;
+    }
+    
+    .faq-answer p {
+      color: #667386;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0;
+    }
+    
+    @keyframes faqFade {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .faq-cta {
+      text-align: center;
+      margin-top: 42px;
+    }
+    
+    .faq-cta p {
+      color: #667386;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+    
+    .faq-button {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    
+    .faq-button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+    
+    /* Adaptación para celulares */
+    @media (max-width: 600px) {
+      .faq-section {
+        padding: 65px 18px;
+      }
+    
+      .faq-header {
+        margin-bottom: 30px;
+      }
+    
+      .faq-item summary {
+        padding: 18px;
+        font-size: 14px;
+      }
+    
+      .faq-answer {
+        padding: 0 18px 18px;
+      }
+    
+      .faq-answer p {
+        font-size: 14px;
+      }
+    }
+    
+        
 
     
   </style>
@@ -1422,9 +1591,138 @@ body.modal-open{overflow:hidden}
   
     </div>
   </section>
-  <section class="content-section" id="preguntas">
-    <div class="section-inner"><span class="eyebrow-light">Preguntas frecuentes</span><h2>¿Tienes una operación en mente?</h2><p>Conversemos sobre tus objetivos y las necesidades de tu negocio. Te ayudaremos a identificar los siguientes pasos.</p></div>
-  </section>
+  
+    <section class="faq-section" id="preguntas">
+      <div class="faq-container">
+    
+        <div class="faq-header">
+          <span class="faq-eyebrow">PREGUNTAS FRECUENTES</span>
+          <h2>Resolvemos tus dudas antes de dar el siguiente paso.</h2>
+          <p>
+            Conoce cómo podemos ayudarte a desarrollar tus operaciones
+            de comercio exterior y hacer crecer tu negocio.
+          </p>
+        </div>
+    
+        <div class="faq-list">
+    
+          <details class="faq-item">
+            <summary>¿Qué servicios ofrece SURE TRADE?</summary>
+            <div class="faq-answer">
+              <p>
+                Ofrecemos asesoría y acompañamiento en importaciones,
+                exportaciones, consultoría en comercio exterior y aduanas,
+                búsqueda de proveedores y compradores internacionales,
+                gestión empresarial, ponencias y capacitaciones especializadas.
+                Nuestro objetivo es ayudarte a identificar oportunidades y tomar
+                mejores decisiones para tu negocio.
+              </p>
+            </div>
+          </details>
+    
+          <details class="faq-item">
+            <summary>¿Puedo importar productos desde China si nunca he realizado una importación?</summary>
+            <div class="faq-answer">
+              <p>
+                ¡Por supuesto! Te acompañamos desde las primeras etapas de tu
+                proyecto: identificación del producto, búsqueda de proveedores
+                en China, negociación de precios y condiciones, y orientación
+                para coordinar la logística y los procesos aduaneros con
+                operadores especializados. No necesitas experiencia previa
+                para comenzar.
+              </p>
+            </div>
+          </details>
+    
+          <details class="faq-item">
+            <summary>¿SURE TRADE me ayuda a encontrar proveedores confiables en China?</summary>
+            <div class="faq-answer">
+              <p>
+                Sí. Contamos con una socia especializada en el mercado chino
+                que nos apoya en la búsqueda e identificación de proveedores,
+                evaluación preliminar y negociación de precios y condiciones
+                comerciales. El alcance de la verificación dependerá de cada
+                proveedor y de la información disponible.
+              </p>
+            </div>
+          </details>
+    
+          <details class="faq-item">
+            <summary>¿Cuánto cuesta importar un producto a Perú?</summary>
+            <div class="faq-answer">
+              <p>
+                El costo depende de factores como el precio del producto,
+                transporte internacional, seguro, tributos aduaneros y otros
+                gastos de la operación. Podemos ayudarte a estimar los costos
+                de importación para que conozcas la inversión aproximada
+                antes de tomar una decisión.
+              </p>
+            </div>
+          </details>
+    
+          <details class="faq-item">
+            <summary>¿SURE TRADE también me ayuda a exportar productos desde Perú?</summary>
+            <div class="faq-answer">
+              <p>
+                Sí. Te orientamos en la evaluación de tu oferta exportable,
+                identificación de oportunidades comerciales, requisitos
+                documentarios y coordinación logística y aduanera.
+                También podemos apoyarte en la búsqueda de potenciales
+                compradores internacionales, según las características
+                de tu producto.
+              </p>
+            </div>
+          </details>
+    
+          <details class="faq-item">
+            <summary>¿Necesito tener una empresa constituida para recibir asesoría?</summary>
+            <div class="faq-answer">
+              <p>
+                No necesariamente. Podemos orientarte tanto si estás
+                desarrollando una idea de negocio como si ya tienes una
+                empresa en funcionamiento. También brindamos orientación
+                en formalización empresarial, registro de marcas y otros
+                aspectos relacionados con la gestión de tu negocio.
+              </p>
+            </div>
+          </details>
+    
+          <details class="faq-item">
+            <summary>¿SURE TRADE realiza directamente los trámites aduaneros y logísticos?</summary>
+            <div class="faq-answer">
+              <p>
+                Nuestro servicio se enfoca en la asesoría, planificación
+                y acompañamiento de las operaciones. Para los procesos
+                especializados, coordinamos con operadores aliados que
+                participan en la gestión logística y aduanera, según las
+                necesidades de cada operación.
+              </p>
+            </div>
+          </details>
+    
+          <details class="faq-item">
+            <summary>¿Cómo puedo solicitar una asesoría o cotización?</summary>
+            <div class="faq-answer">
+              <p>
+                Solo debes completar el formulario de contacto de nuestra
+                página y contarnos brevemente qué necesitas. Nuestro equipo
+                revisará tu solicitud y se pondrá en contacto contigo para
+                conocer mejor tu proyecto y orientarte sobre el servicio
+                más adecuado.
+              </p>
+            </div>
+          </details>
+    
+        </div>
+    
+        <div class="faq-cta">
+          <p>¿No encuentras la respuesta que buscas?</p>
+          <a href="#inicio" class="faq-button">Cuéntanos tu proyecto</a>
+        </div>
+    
+      </div>
+    </section>
+
   <section class="contact-strip" id="contacto">
     <h2>Hagamos que tu próximo negocio cruce fronteras.</h2>
     <p>Cuéntanos qué necesitas y conversemos sobre cómo podemos acompañarte.</p>
