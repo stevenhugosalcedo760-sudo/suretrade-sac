@@ -361,33 +361,330 @@ body.modal-open{overflow:hidden}
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
 
-    /* SECCION 3: COMO TRABAJAMOS */
-    .process-section{background:#eef2f7;color:var(--ink);padding:92px 24px}
-    .process-container{width:min(100%,var(--content));margin:0 auto}
-    .process-heading{max-width:760px;margin:0 auto 54px;text-align:center}
-    .process-eyebrow{display:inline-block;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-    .process-heading h2{color:var(--ink);font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:13px 0}
-    .process-heading p{color:#667386;font-size:15px;line-height:1.75;margin:0}
-    .process-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-    .process-card{min-width:0;padding:25px 19px 24px;background:#fff;border:1px solid #e3e9f0;border-radius:17px;box-shadow:0 8px 24px rgba(16,32,51,.045)}
-    .process-number{display:flex;align-items:center;justify-content:center;width:43px;height:43px;margin-bottom:22px;border-radius:13px;background:rgba(217,154,69,.15);color:#9b641f;font-size:14px;font-weight:850}
-    .process-card h3{color:var(--ink);font-size:16px;line-height:1.35;margin:0 0 11px}
-    .process-card p{color:#697789;font-size:13px;line-height:1.7;margin:0}
-    .process-note{max-width:760px;margin:30px auto 0;text-align:center;color:#667386;font-size:13px;line-height:1.7}
-    .process-cta-wrap{margin-top:28px;text-align:center}
-    .process-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:750;transition:background .2s ease,transform .2s ease}
-    .process-cta:hover{background:var(--accent-hover);transform:translateY(-1px)}
-    @media(max-width:1050px){.process-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:680px){
-      .process-section{padding:68px 20px}
-      .process-heading{margin-bottom:32px}
-      .process-grid{grid-template-columns:1fr;gap:13px}
-      .process-card{display:grid;grid-template-columns:45px 1fr;column-gap:15px;padding:20px}
-      .process-number{grid-row:1 / span 2;margin:0}
-      .process-card h3{align-self:end;margin:0 0 6px}
-      .process-card p{grid-column:2}
-      .process-cta{width:100%}
+    
+    /* =========================================
+       SECCIÓN 3: CÓMO TRABAJAMOS
+    ========================================= */
+    
+    .process-section {
+      position: relative;
+      overflow: hidden;
+      padding: 75px 24px 65px;
+      color: #fff;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(5, 29, 57, .97),
+          rgba(5, 35, 68, .91),
+          rgba(5, 29, 57, .78)
+        ),
+        url("img/Puerto de contenedores bajo cielo brumoso.png");
+      background-size: cover;
+      background-position: center;
     }
+    
+    .process-container {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1560px);
+      margin: 0 auto;
+    }
+    
+    /* ENCABEZADO */
+    
+    .process-heading {
+      max-width: 1050px;
+      margin: 0 auto 58px;
+      text-align: center;
+    }
+    
+    .process-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: .04em;
+    }
+    
+    .process-eyebrow::before,
+    .process-eyebrow::after {
+      content: "";
+      width: 90px;
+      height: 2px;
+      background: rgba(255,255,255,.8);
+    }
+    
+    .process-heading h2 {
+      color: #fff;
+      font-size: clamp(30px, 4vw, 49px);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      margin: 18px 0 8px;
+    }
+    
+    .process-heading h2 span {
+      color: var(--accent);
+    }
+    
+    .process-heading h3 {
+      color: #fff;
+      font-size: clamp(24px, 3vw, 39px);
+      line-height: 1.2;
+      margin: 0 0 20px;
+    }
+    
+    .process-heading p {
+      color: #e0e8f1;
+      font-size: 16px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    
+    /* TARJETAS Y LÍNEA DE PROGRESO */
+    
+    .process-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px;
+      padding-top: 18px;
+    }
+    
+    .process-grid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 9%;
+      right: 9%;
+      height: 4px;
+      border-radius: 10px;
+      background: var(--accent);
+    }
+    
+    .process-card {
+      position: relative;
+      min-width: 0;
+      min-height: 290px;
+      padding: 38px 20px 25px;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,.16);
+    }
+    
+    /* NÚMEROS */
+    
+    .process-number {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: 5px solid rgba(255,255,255,.08);
+      font-size: 21px;
+      font-weight: 850;
+      z-index: 2;
+    }
+    
+    /* ICONOS */
+    
+    .process-icon {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 15px;
+      color: var(--ink);
+    }
+    
+    .process-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    
+    .process-icon .gold {
+      stroke: var(--accent);
+    }
+    
+    /* TEXTOS */
+    
+    .process-card h3 {
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0 0 16px;
+      font-weight: 850;
+    }
+    
+    .process-card p {
+      color: #303b49;
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    
+    /* MENSAJE INFERIOR */
+    
+    .process-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 950px;
+      margin: 30px auto 0;
+      color: #fff;
+      font-size: 17px;
+      line-height: 1.6;
+      font-style: italic;
+      text-align: center;
+    }
+    
+    .process-note::before {
+      content: "✓";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 800;
+    }
+    
+    /* BOTÓN */
+    
+    .process-cta-wrap {
+      margin-top: 25px;
+      text-align: center;
+    }
+    
+    .process-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 62px;
+      padding: 0 42px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 850;
+      transition: background .2s ease, transform .2s ease;
+    }
+    
+    .process-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+    
+    /* TABLETS */
+    
+    @media (max-width: 1100px) {
+      .process-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 55px;
+      }
+    
+      .process-grid::before {
+        display: none;
+      }
+    }
+    
+    /* MÓVILES */
+    
+    @media (max-width: 680px) {
+      .process-section {
+        padding: 65px 20px;
+      }
+    
+      .process-heading {
+        margin-bottom: 48px;
+      }
+    
+      .process-eyebrow {
+        gap: 10px;
+        font-size: 11px;
+      }
+    
+      .process-eyebrow::before,
+      .process-eyebrow::after {
+        width: 35px;
+      }
+    
+      .process-heading h2 {
+        font-size: 30px;
+      }
+    
+      .process-heading h3 {
+        font-size: 24px;
+      }
+    
+      .process-heading p {
+        font-size: 14px;
+      }
+    
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding-top: 0;
+      }
+    
+      .process-card {
+        min-height: auto;
+        padding: 40px 25px 27px;
+      }
+    
+      .process-number {
+        top: -29px;
+        width: 54px;
+        height: 54px;
+        font-size: 18px;
+      }
+    
+      .process-icon {
+        width: 58px;
+        height: 58px;
+      }
+    
+      .process-card h3 {
+        font-size: 19px;
+      }
+    
+      .process-card p {
+        font-size: 14px;
+      }
+    
+      .process-note {
+        font-size: 14px;
+        align-items: flex-start;
+      }
+    
+      .process-cta {
+        width: 100%;
+        min-height: 55px;
+        padding: 0 15px;
+        font-size: 16px;
+      }
+    }
+
 
 
     /* VENTANA DE CONFIRMACIÓN */
@@ -1443,53 +1740,167 @@ body.modal-open{overflow:hidden}
   </div>
 
 
-  <section class="process-section" id="como-funciona">
-    <div class="process-container">
-      <div class="process-heading">
-        <span class="process-eyebrow">CÓMO TRABAJAMOS</span>
-        <h2>Un proceso claro. Decisiones mejor informadas.</h2>
-        <p>Te acompañamos en cada etapa para convertir tus necesidades en soluciones concretas para tu negocio.</p>
+ 
+    <section class="process-section" id="como-funciona">
+      <div class="process-container">
+    
+        <!-- ENCABEZADO -->
+        <div class="process-heading">
+    
+          <span class="process-eyebrow">CÓMO TRABAJAMOS</span>
+    
+          <h2>
+            De tu proyecto a una <span>solución.</span>
+          </h2>
+    
+          <h3>Te acompañamos en cada paso.</h3>
+    
+          <p>
+            Un proceso personalizado para convertir tus necesidades
+            en soluciones concretas para tu negocio.
+          </p>
+    
+        </div>
+    
+        <!-- ETAPAS DEL PROCESO -->
+        <div class="process-grid">
+    
+          <!-- PASO 1 -->
+          <article class="process-card">
+    
+            <span class="process-number">01</span>
+    
+            <div class="process-icon">
+              <svg viewBox="0 0 64 64">
+                <path d="M12 15h26a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H25L13 56v-9a10 10 0 0 1-11-10V25a10 10 0 0 1 10-10Z"/>
+                <path class="gold" d="M24 26h27a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10h-3"/>
+                <path class="gold" d="M15 32h.1M25 32h.1M35 32h.1" stroke-width="4"/>
+              </svg>
+            </div>
+    
+            <h3>Conocemos<br>tu proyecto</h3>
+    
+            <p>
+              Entendemos tu negocio, tus necesidades y objetivos.
+            </p>
+    
+          </article>
+    
+          <!-- PASO 2 -->
+          <article class="process-card">
+    
+            <span class="process-number">02</span>
+    
+            <div class="process-icon">
+              <svg viewBox="0 0 64 64">
+                <circle cx="27" cy="25" r="16"/>
+                <path d="m39 37 15 17"/>
+                <path class="gold" d="m44 43 8 9"/>
+              </svg>
+            </div>
+    
+            <h3>Evaluamos<br>tu necesidad</h3>
+    
+            <p>
+              Analizamos tu caso, identificamos los requerimientos
+              y evaluamos alternativas.
+            </p>
+    
+          </article>
+    
+          <!-- PASO 3 -->
+          <article class="process-card">
+    
+            <span class="process-number">03</span>
+    
+            <div class="process-icon">
+              <svg viewBox="0 0 64 64">
+                <path d="M17 6h25l9 9v42H17z"/>
+                <path d="M42 6v10h9"/>
+                <path d="m25 27 4 4 8-9"/>
+                <path d="M25 41h13"/>
+                <circle class="gold" cx="46" cy="45" r="12"/>
+                <path class="gold" d="m41 45 4 4 7-8"/>
+              </svg>
+            </div>
+    
+            <h3>Diseñamos<br>una propuesta</h3>
+    
+            <p>
+              Definimos el servicio, el alcance, las acciones
+              y las condiciones.
+            </p>
+    
+          </article>
+    
+          <!-- PASO 4 -->
+          <article class="process-card">
+    
+            <span class="process-number">04</span>
+    
+            <div class="process-icon">
+              <svg viewBox="0 0 64 64">
+                <path d="M32 5v12"/>
+                <path d="M23 17h18"/>
+                <path d="M27 17v8l-20 9v23h50V34l-20-9v-8"/>
+                <path class="gold" d="M7 34h50v23H7z"/>
+                <path d="M16 39v13M25 39v13M34 39v13M43 39v13"/>
+              </svg>
+            </div>
+    
+            <h3>Desarrollamos<br>tu operación</h3>
+    
+            <p>
+              Coordinamos las actividades con los especialistas
+              y operadores aliados.
+            </p>
+    
+          </article>
+    
+          <!-- PASO 5 -->
+          <article class="process-card">
+    
+            <span class="process-number">05</span>
+    
+            <div class="process-icon">
+              <svg viewBox="0 0 64 64">
+                <path d="m5 24 13-12 13 12-13 12z"/>
+                <path d="m59 24-13-12-13 12 13 12z"/>
+                <path d="m18 24 9 9c3 3 6 3 9 0l10-9"/>
+                <path d="m25 31-5 5 5 5 5-4"/>
+                <path d="m32 34-4 5 5 5 5-5"/>
+                <path d="m39 33-4 6 5 5 5-6"/>
+                <path class="gold" d="m32 5 2 5M45 8l-1 6M19 8l1 6"/>
+              </svg>
+            </div>
+    
+            <h3>Te acompañamos<br>hasta el final</h3>
+    
+            <p>
+              Realizamos seguimiento, mantenemos comunicación
+              y brindamos orientación continua.
+            </p>
+    
+          </article>
+    
+        </div>
+    
+        <!-- MENSAJE FINAL -->
+        <p class="process-note">
+          Cada proyecto es diferente. Adaptamos nuestro acompañamiento
+          a tus necesidades.
+        </p>
+    
+        <!-- BOTÓN -->
+        <div class="process-cta-wrap">
+          <a class="process-cta" href="#inicio">
+            Cuéntanos tu proyecto <span>→</span>
+          </a>
+        </div>
+    
       </div>
+    </section>
 
-      <div class="process-grid">
-        <article class="process-card">
-          <span class="process-number">01</span>
-          <h3>Nos cuentas tu proyecto</h3>
-          <p>Conocemos tu negocio, tus necesidades y tus objetivos. Queremos entender qué deseas importar, exportar o resolver.</p>
-        </article>
-
-        <article class="process-card">
-          <span class="process-number">02</span>
-          <h3>Evaluamos tu necesidad</h3>
-          <p>Analizamos tu caso, identificamos los requerimientos y evaluamos las alternativas disponibles.</p>
-        </article>
-
-        <article class="process-card">
-          <span class="process-number">03</span>
-          <h3>Diseñamos una propuesta</h3>
-          <p>Definimos el servicio, las acciones necesarias y el alcance del acompañamiento según tu proyecto.</p>
-        </article>
-
-        <article class="process-card">
-          <span class="process-number">04</span>
-          <h3>Coordinamos y ejecutamos</h3>
-          <p>Te orientamos durante el proceso y coordinamos con los operadores y aliados que tu operación pueda necesitar.</p>
-        </article>
-
-        <article class="process-card">
-          <span class="process-number">05</span>
-          <h3>Te acompañamos</h3>
-          <p>Realizamos seguimiento y te brindamos orientación para que avances con mayor claridad y confianza.</p>
-        </article>
-      </div>
-
-      <p class="process-note">Cada proyecto es diferente. Adaptamos nuestro acompañamiento a las características y necesidades de tu operación.</p>
-
-      <div class="process-cta-wrap">
-        <a class="process-cta" href="#inicio">Cuéntanos tu proyecto →</a>
-      </div>
-    </div>
-  </section>
   
     <section class="about-section" id="nosotros">
       <div class="about-container">
