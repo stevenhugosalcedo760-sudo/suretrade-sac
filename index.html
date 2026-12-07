@@ -499,12 +499,23 @@ body.modal-open{overflow:hidden}
     
     /* ICONOS */
     
+    
     .process-icon {
-      width: 65px;
-      height: 65px;
+      width: 76px;
+      height: 76px;
       margin: 0 auto 15px;
-      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    
+    .process-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
     
     .process-icon svg {
       width: 100%;
@@ -1766,118 +1777,144 @@ body.modal-open{overflow:hidden}
     <section class="process-section" id="como-funciona">
       <div class="process-container">
     
-        <!-- ENCABEZADO -->
-        <div class="process-heading">
+        
+    <!-- ENCABEZADO -->
+    <div class="process-heading">
     
-          <span class="process-eyebrow">CÓMO TRABAJAMOS</span>
+      <span class="process-eyebrow">CÓMO TRABAJAMOS</span>
     
-          <h2>
-            De tu proyecto a una <span>solución.</span>
-          </h2>
+      <h2>
+        De tu proyecto a una <span>solución.</span>
+      </h2>
     
-          <h3>Te acompañamos en cada paso.</h3>
+      <h3>Te acompañamos en cada paso.</h3>
     
-          <p>
-            Un proceso personalizado para convertir tus necesidades
-            en soluciones concretas para tu negocio.
-          </p>
+      <p>
+        Un proceso personalizado para convertir tus necesidades
+        en soluciones concretas para tu negocio.
+      </p>
     
+    </div>
+
+
+    <!-- ETAPAS DEL PROCESO -->
+    <div class="process-grid">
+    
+      <!-- PASO 1 -->
+      <article class="process-card">
+    
+        <span class="process-number">01</span>
+    
+        <div class="process-icon">
+          <img
+            src="img/procesos/01_conocemos_tu_proyecto.png"
+            alt="Conocemos tu proyecto"
+            loading="lazy"
+          >
         </div>
     
-        
-        <!-- ETAPAS DEL PROCESO -->
-        <div class="process-grid">
-        
-          <!-- PASO 1 -->
-          <article class="process-card">
-            <span class="process-number">01</span>
-        
-            <div class="process-icon">
-              <svg viewBox="0 0 64 64">
-                <path d="M13 12h29a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H26L13 54v-10a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10Z"/>
-                <path class="gold" d="M25 19h25a9 9 0 0 1 9 9v10a9 9 0 0 1-9 9"/>
-                <path class="gold" d="M17 28h.1M26 28h.1M35 28h.1" stroke-width="4"/>
-              </svg>
-            </div>
-        
-            <h3>Conocemos<br>tu proyecto</h3>
-            <p>Entendemos tu negocio, tus necesidades y objetivos.</p>
-          </article>
-        
-          <!-- PASO 2 -->
-          <article class="process-card">
-            <span class="process-number">02</span>
-        
-            <div class="process-icon">
-              <svg viewBox="0 0 64 64">
-                <circle cx="27" cy="25" r="17"/>
-                <path d="m39 38 15 17"/>
-                <path class="gold" d="m43 42 9 10"/>
-              </svg>
-            </div>
-        
-            <h3>Evaluamos<br>tu necesidad</h3>
-            <p>Analizamos tu caso, identificamos los requerimientos y evaluamos alternativas.</p>
-          </article>
-        
-          <!-- PASO 3 -->
-          <article class="process-card">
-            <span class="process-number">03</span>
-        
-            <div class="process-icon">
-              <svg viewBox="0 0 64 64">
-                <path d="M15 6h27l9 9v42H15z"/>
-                <path d="M42 6v10h9"/>
-                <path d="m23 27 4 4 8-8"/>
-                <path d="M23 40h15"/>
-                <circle class="gold" cx="45" cy="45" r="12"/>
-                <path class="gold" d="m40 45 4 4 7-8"/>
-              </svg>
-            </div>
-        
-            <h3>Diseñamos<br>una propuesta</h3>
-            <p>Definimos el servicio, el alcance, las acciones y las condiciones.</p>
-          </article>
-        
-          <!-- PASO 4 -->
-          <article class="process-card">
-            <span class="process-number">04</span>
-        
-            <div class="process-icon">
-              <svg viewBox="0 0 64 64">
-                <path d="M32 5v12"/>
-                <path d="M23 17h18"/>
-                <path d="M27 17v8L9 35h46L37 25v-8"/>
-                <rect class="gold" x="9" y="35" width="46" height="21"/>
-                <path d="M19 39v13M28 39v13M37 39v13M46 39v13"/>
-              </svg>
-            </div>
-        
-            <h3>Desarrollamos<br>tu operación</h3>
-            <p>Coordinamos las actividades con los especialistas y operadores aliados.</p>
-          </article>
-        
-          <!-- PASO 5 -->
-          <article class="process-card">
-            <span class="process-number">05</span>
-        
-            <div class="process-icon">
-              <svg viewBox="0 0 64 64">
-                <path d="m5 25 13-12 13 12-13 12z"/>
-                <path d="m59 25-13-12-13 12 13 12z"/>
-                <path d="m18 25 12 10c2 2 5 2 7 0l9-10"/>
-                <path d="m25 32-5 5 6 6 6-6"/>
-                <path d="m33 35-5 5 6 6 6-6"/>
-                <path d="m41 33-5 6 6 6 6-6"/>
-                <path class="gold" d="m32 4 2 6M19 8l2 6M45 8l-2 6"/>
-              </svg>
-            </div>
-        
-            <h3>Te acompañamos<br>hasta el final</h3>
-            <p>Realizamos seguimiento, mantenemos comunicación y brindamos orientación continua.</p>
-          </article>
-        
+        <h3>Conocemos<br>tu proyecto</h3>
+    
+        <p>
+          Entendemos tu negocio, tus necesidades y objetivos.
+        </p>
+    
+      </article>
+    
+    
+      <!-- PASO 2 -->
+      <article class="process-card">
+    
+        <span class="process-number">02</span>
+    
+        <div class="process-icon">
+          <img
+            src="img/procesos/02_evaluamos_tu_necesidad.png"
+            alt="Evaluamos tu necesidad"
+            loading="lazy"
+          >
         </div>
+    
+        <h3>Evaluamos<br>tu necesidad</h3>
+    
+        <p>
+          Analizamos tu caso, identificamos los requerimientos
+          y evaluamos alternativas.
+        </p>
+    
+      </article>
+    
+    
+      <!-- PASO 3 -->
+      <article class="process-card">
+    
+        <span class="process-number">03</span>
+    
+        <div class="process-icon">
+          <img
+            src="img/procesos/03_disenamos_una_propuesta.png"
+            alt="Diseñamos una propuesta"
+            loading="lazy"
+          >
+        </div>
+    
+        <h3>Diseñamos<br>una propuesta</h3>
+    
+        <p>
+          Definimos el servicio, el alcance, las acciones
+          y las condiciones.
+        </p>
+    
+      </article>
+    
+    
+      <!-- PASO 4 -->
+      <article class="process-card">
+    
+        <span class="process-number">04</span>
+    
+        <div class="process-icon">
+          <img
+            src="img/procesos/04_desarrollamos_tu_operacion.png"
+            alt="Desarrollamos tu operación"
+            loading="lazy"
+          >
+        </div>
+    
+        <h3>Desarrollamos<br>tu operación</h3>
+    
+        <p>
+          Coordinamos las actividades con los especialistas
+          y operadores aliados.
+        </p>
+    
+      </article>
+    
+    
+      <!-- PASO 5 -->
+      <article class="process-card">
+    
+        <span class="process-number">05</span>
+    
+        <div class="process-icon">
+          <img
+            src="img/procesos/05_te_acompanamos.png"
+            alt="Te acompañamos hasta el final"
+            loading="lazy"
+          >
+        </div>
+    
+        <h3>Te acompañamos<br>hasta el final</h3>
+    
+        <p>
+          Realizamos seguimiento, mantenemos comunicación
+          y brindamos orientación continua.
+        </p>
+    
+      </article>
+    
+    </div>
+
 
     
         <!-- MENSAJE FINAL -->
