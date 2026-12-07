@@ -659,10 +659,32 @@ body.modal-open{overflow:hidden}
         font-size: 18px;
       }
     
+      
       .process-icon {
-        width: 58px;
-        height: 58px;
+        width: 66px;
+        height: 66px;
+        margin: 0 auto 15px;
+        color: #102b49;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
+      
+      .process-icon svg {
+        width: 62px;
+        height: 62px;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      
+      .process-icon .gold {
+        stroke: #D99A45;
+      }
+
     
       .process-card h3 {
         font-size: 19px;
@@ -1762,128 +1784,101 @@ body.modal-open{overflow:hidden}
     
         </div>
     
+        
         <!-- ETAPAS DEL PROCESO -->
         <div class="process-grid">
-    
+        
           <!-- PASO 1 -->
           <article class="process-card">
-    
             <span class="process-number">01</span>
-    
+        
             <div class="process-icon">
               <svg viewBox="0 0 64 64">
-                <path d="M12 15h26a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H25L13 56v-9a10 10 0 0 1-11-10V25a10 10 0 0 1 10-10Z"/>
-                <path class="gold" d="M24 26h27a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10h-3"/>
-                <path class="gold" d="M15 32h.1M25 32h.1M35 32h.1" stroke-width="4"/>
+                <path d="M13 12h29a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H26L13 54v-10a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10Z"/>
+                <path class="gold" d="M25 19h25a9 9 0 0 1 9 9v10a9 9 0 0 1-9 9"/>
+                <path class="gold" d="M17 28h.1M26 28h.1M35 28h.1" stroke-width="4"/>
               </svg>
             </div>
-    
+        
             <h3>Conocemos<br>tu proyecto</h3>
-    
-            <p>
-              Entendemos tu negocio, tus necesidades y objetivos.
-            </p>
-    
+            <p>Entendemos tu negocio, tus necesidades y objetivos.</p>
           </article>
-    
+        
           <!-- PASO 2 -->
           <article class="process-card">
-    
             <span class="process-number">02</span>
-    
+        
             <div class="process-icon">
               <svg viewBox="0 0 64 64">
-                <circle cx="27" cy="25" r="16"/>
-                <path d="m39 37 15 17"/>
-                <path class="gold" d="m44 43 8 9"/>
+                <circle cx="27" cy="25" r="17"/>
+                <path d="m39 38 15 17"/>
+                <path class="gold" d="m43 42 9 10"/>
               </svg>
             </div>
-    
+        
             <h3>Evaluamos<br>tu necesidad</h3>
-    
-            <p>
-              Analizamos tu caso, identificamos los requerimientos
-              y evaluamos alternativas.
-            </p>
-    
+            <p>Analizamos tu caso, identificamos los requerimientos y evaluamos alternativas.</p>
           </article>
-    
+        
           <!-- PASO 3 -->
           <article class="process-card">
-    
             <span class="process-number">03</span>
-    
+        
             <div class="process-icon">
               <svg viewBox="0 0 64 64">
-                <path d="M17 6h25l9 9v42H17z"/>
+                <path d="M15 6h27l9 9v42H15z"/>
                 <path d="M42 6v10h9"/>
-                <path d="m25 27 4 4 8-9"/>
-                <path d="M25 41h13"/>
-                <circle class="gold" cx="46" cy="45" r="12"/>
-                <path class="gold" d="m41 45 4 4 7-8"/>
+                <path d="m23 27 4 4 8-8"/>
+                <path d="M23 40h15"/>
+                <circle class="gold" cx="45" cy="45" r="12"/>
+                <path class="gold" d="m40 45 4 4 7-8"/>
               </svg>
             </div>
-    
+        
             <h3>Diseñamos<br>una propuesta</h3>
-    
-            <p>
-              Definimos el servicio, el alcance, las acciones
-              y las condiciones.
-            </p>
-    
+            <p>Definimos el servicio, el alcance, las acciones y las condiciones.</p>
           </article>
-    
+        
           <!-- PASO 4 -->
           <article class="process-card">
-    
             <span class="process-number">04</span>
-    
+        
             <div class="process-icon">
               <svg viewBox="0 0 64 64">
                 <path d="M32 5v12"/>
                 <path d="M23 17h18"/>
-                <path d="M27 17v8l-20 9v23h50V34l-20-9v-8"/>
-                <path class="gold" d="M7 34h50v23H7z"/>
-                <path d="M16 39v13M25 39v13M34 39v13M43 39v13"/>
+                <path d="M27 17v8L9 35h46L37 25v-8"/>
+                <rect class="gold" x="9" y="35" width="46" height="21"/>
+                <path d="M19 39v13M28 39v13M37 39v13M46 39v13"/>
               </svg>
             </div>
-    
+        
             <h3>Desarrollamos<br>tu operación</h3>
-    
-            <p>
-              Coordinamos las actividades con los especialistas
-              y operadores aliados.
-            </p>
-    
+            <p>Coordinamos las actividades con los especialistas y operadores aliados.</p>
           </article>
-    
+        
           <!-- PASO 5 -->
           <article class="process-card">
-    
             <span class="process-number">05</span>
-    
+        
             <div class="process-icon">
               <svg viewBox="0 0 64 64">
-                <path d="m5 24 13-12 13 12-13 12z"/>
-                <path d="m59 24-13-12-13 12 13 12z"/>
-                <path d="m18 24 9 9c3 3 6 3 9 0l10-9"/>
-                <path d="m25 31-5 5 5 5 5-4"/>
-                <path d="m32 34-4 5 5 5 5-5"/>
-                <path d="m39 33-4 6 5 5 5-6"/>
-                <path class="gold" d="m32 5 2 5M45 8l-1 6M19 8l1 6"/>
+                <path d="m5 25 13-12 13 12-13 12z"/>
+                <path d="m59 25-13-12-13 12 13 12z"/>
+                <path d="m18 25 12 10c2 2 5 2 7 0l9-10"/>
+                <path d="m25 32-5 5 6 6 6-6"/>
+                <path d="m33 35-5 5 6 6 6-6"/>
+                <path d="m41 33-5 6 6 6 6-6"/>
+                <path class="gold" d="m32 4 2 6M19 8l2 6M45 8l-2 6"/>
               </svg>
             </div>
-    
+        
             <h3>Te acompañamos<br>hasta el final</h3>
-    
-            <p>
-              Realizamos seguimiento, mantenemos comunicación
-              y brindamos orientación continua.
-            </p>
-    
+            <p>Realizamos seguimiento, mantenemos comunicación y brindamos orientación continua.</p>
           </article>
-    
+        
         </div>
+
     
         <!-- MENSAJE FINAL -->
         <p class="process-note">
